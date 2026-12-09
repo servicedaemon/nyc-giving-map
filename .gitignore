@@ -1,0 +1,22 @@
+.env
+/data/
+site/data/listings.json
+site/tiles/*.pmtiles
+tests/fixtures/spike/
+reports/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+node_modules/
+
+# Local Netlify folder
+.netlify
+build/
+
+# Written by netlify dev when it sets up edge functions (this site has none)
+deno.lock
+
+# The morning's note and its lists (the job posts them; they are not history)
+/out/

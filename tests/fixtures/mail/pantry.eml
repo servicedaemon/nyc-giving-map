@@ -1,0 +1,12 @@
+From: Harlem Pantry <hello@harlempantry.example>
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@harlempantry.example;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=harlempantry.example
+To: inbox@example.org
+Subject: Volunteers needed Thursday
+Date: Tue, 08 Dec 2026 08:00:00 -0500
+Message-ID: <thursday@harlempantry.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+We need volunteers to pack food on Thursday, December 10, 9am to noon, at 101 W 125th St.

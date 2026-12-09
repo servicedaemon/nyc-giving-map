@@ -1,0 +1,33 @@
+From: Bed-Stuy Neighbors <news@bedstuyneighbors.example>
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bedstuyneighbors.example;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=bedstuyneighbors.example
+To: inbox@example.org
+Subject: Two drives this week
+Date: Mon, 07 Dec 2026 09:00:00 -0500
+Message-ID: <drives-2026-12-07@bedstuyneighbors.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="utf-8"
+
+Plain part, not used when there is HTML.
+
+--b1
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi neighbors,</p>
+<p>Our coat drive is on Saturday, December 12, 10am to 2pm at 332 Myrtle Ave, Brooklyn. Bring new or gently used coats.
+<a href="https://bedstuyneighbors.us1.list-manage.com/track/click?u=abc123&id=def456&e=f00ba4">Coat drive details</a></p>
+<p>Toy drive: bring a new toy to 281 E 7th St by Sunday, December 13.
+<a href="https://bedstuyneighbors.example/toys">Toy drive</a></p>
+<p><a href="https://bedstuyneighbors.us1.list-manage.com/track/click?u=abc123&id=ghi789&e=f00ba4">Sign up to volunteer</a></p>
+<p><a href="https://mailchi.mp/bedstuyneighbors/two-drives">View this email in your browser</a></p>
+<p>This email was sent to inbox@example.org.
+<a href="https://bedstuyneighbors.us1.list-manage.com/unsubscribe?u=abc123&id=xyz&e=f00ba4">Unsubscribe</a>
+<a href="https://bedstuyneighbors.us1.list-manage.com/profile?u=abc123&id=xyz">Update your preferences</a></p>
+</body></html>
+
+--b1--

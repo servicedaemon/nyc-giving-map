@@ -1,0 +1,35 @@
+# Newsletters the map reads (design 4d). Mail from any other sender is never read by the AI; it is named on the
+# monthly "new groups to confirm" page instead. Ava subscribes the inbox to a group's newsletter, or approves one,
+# and it goes here.
+#
+# [[newsletter]]
+# sender = "news@example.org"   # an address, or "@example.org" for anyone at that domain
+# group = "Example Food Pantry"
+# approved = 2026-12-08
+
+# Subscriptions of 2026-12-08. Where no mail had come yet, the group's own domain is approved;
+# if an issue arrives from another address, the morning note names it.
+[[newsletter]]
+sender = "communitycleanupplg@substack.com"
+group = "PLG Cleanup"
+approved = 2026-12-08
+
+[[newsletter]]
+sender = "@newtowncreekalliance.org"
+group = "Newtown Creek Alliance"
+approved = 2026-12-08
+
+[[newsletter]]
+sender = "@bronxriver.org"
+group = "Bronx River Alliance"
+approved = 2026-12-08
+
+[[newsletter]]
+sender = "@gowanuscanalconservancy.org"
+group = "Gowanus Canal Conservancy"
+approved = 2026-12-08
+
+[[newsletter]]
+sender = "@northbrooklynangels.org"
+group = "North Brooklyn Angels"
+approved = 2026-12-08

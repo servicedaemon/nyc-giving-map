@@ -1,0 +1,13 @@
+{
+  "name": "nyc-giving-map",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "test": "node --test \"site/tests/*.test.mjs\" \"netlify/tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12"
+  }
+}

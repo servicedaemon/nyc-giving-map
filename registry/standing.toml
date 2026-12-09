@@ -1,0 +1,206 @@
+# Standing weekly volunteer shifts, checked by hand from each group's own sign-up page.
+# Field names are fixed (see src/givingmap/registry.py). Anything the page doesn't state stays out.
+# lat/lon: geocoded once with NYC GeoSearch when the entry was added.
+
+# EV Loves NYC: read from its sign-up sheet (evloves.nyc/volunteer -> signup.com), 2026-12-08.
+# The sheet states: 281 E 7th St; volunteers must be 18 and older; kitchen dress code.
+
+[[shift]]
+id = "evloves-sunday"
+group = "EV Loves NYC"
+title = "Sunday meal prep, packing and distribution"
+filters = ["feed_people"]
+days = ["sun"]
+start = "09:00"
+end = "17:00"
+where = "281 E 7th St, New York, NY 10009"
+neighborhood = "East Village"
+lat = 40.723512
+lon = -73.976606
+what_helps = "Prep, pack and hand out hot meals. Shifts run from 9 AM to 5 PM."
+who = "18 and up. Sign up ahead. Kitchen dress code applies."
+link = "https://evloves.nyc/volunteer"
+checked = "2026-12-08"
+
+[[shift]]
+id = "evloves-saturday-prep"
+group = "EV Loves NYC"
+title = "Saturday prep shift"
+filters = ["feed_people"]
+days = ["sat"]
+start = "10:30"
+end = "13:30"
+where = "281 E 7th St, New York, NY 10009"
+neighborhood = "East Village"
+lat = 40.723512
+lon = -73.976606
+what_helps = "Prep vegetables, label lids and set up for Sunday's meals."
+who = "18 and up. Sign up ahead. Kitchen dress code applies."
+link = "https://evloves.nyc/volunteer"
+checked = "2026-12-08"
+
+[[shift]]
+id = "evloves-weekday-lunch"
+group = "EV Loves NYC"
+title = "Weekday lunch prep"
+filters = ["feed_people"]
+days = ["tue", "wed", "thu", "fri"]
+every = "Every weekday"
+start = "11:00"
+end = "13:30"
+where = "281 E 7th St, New York, NY 10009"
+neighborhood = "East Village"
+lat = 40.723512
+lon = -73.976606
+what_helps = "Assemble hundreds of free lunches for New Yorkers who need them."
+who = "18 and up. Sign up ahead. Kitchen dress code applies."
+link = "https://evloves.nyc/volunteer"
+checked = "2026-12-08"
+
+[[shift]]
+id = "evloves-weekday-lunch-monday"
+group = "EV Loves NYC"
+title = "Weekday lunch prep"
+filters = ["feed_people"]
+days = ["mon"]
+every = "Every weekday"
+start = "11:30"
+end = "13:30"
+where = "281 E 7th St, New York, NY 10009"
+neighborhood = "East Village"
+lat = 40.723512
+lon = -73.976606
+what_helps = "Assemble hundreds of free lunches for New Yorkers who need them."
+who = "18 and up. Sign up ahead. Kitchen dress code applies."
+link = "https://evloves.nyc/volunteer"
+checked = "2026-12-08"
+
+[[shift]]
+id = "evloves-jacob-riis-wednesday"
+group = "EV Loves NYC"
+title = "Jacob Riis Houses food distribution"
+filters = ["feed_people"]
+days = ["wed"]
+start = "14:00"
+end = "16:30"
+where = "468 E 10th St, New York, NY"
+neighborhood = "East Village"
+lat = 40.724029
+lon = -73.974001
+what_helps = "Bring hot meals to Jacob Riis Houses and help at their pantry. Mostly outdoors."
+who = "18 and up. Sign up ahead."
+link = "https://evloves.nyc/volunteer"
+checked = "2026-12-08"
+
+# Astoria Food Pantry: read from its volunteer schedule page, 2026-12-08 (on-site shifts only; no age rule stated).
+
+[[shift]]
+id = "astoria-pantry-monday"
+group = "Astoria Food Pantry"
+title = "Pantry volunteer shifts"
+filters = ["feed_people"]
+days = ["mon"]
+every = "Several days a week"
+start = "07:00"
+end = "11:00"
+where = "25-82 Steinway Street, Astoria, NY 11103"
+neighborhood = "Astoria"
+lat = 40.766104
+lon = -73.913579
+what_helps = "Help run the food pantry."
+who = "Sign up on the pantry's form."
+link = "https://www.astoriafoodpantry.com/volunteer-schedule.html"
+checked = "2026-12-08"
+
+[[shift]]
+id = "astoria-pantry-tuesday"
+group = "Astoria Food Pantry"
+title = "Pantry volunteer shifts"
+filters = ["feed_people"]
+days = ["tue"]
+every = "Several days a week"
+start = "18:00"
+end = "19:30"
+where = "25-82 Steinway Street, Astoria, NY 11103"
+neighborhood = "Astoria"
+lat = 40.766104
+lon = -73.913579
+what_helps = "Pack groceries."
+who = "Sign up on the pantry's form."
+link = "https://www.astoriafoodpantry.com/volunteer-schedule.html"
+checked = "2026-12-08"
+
+[[shift]]
+id = "astoria-pantry-thursday"
+group = "Astoria Food Pantry"
+title = "Pantry volunteer shifts"
+filters = ["feed_people"]
+days = ["thu"]
+every = "Several days a week"
+start = "15:00"
+end = "18:00"
+where = "25-82 Steinway Street, Astoria, NY 11103"
+neighborhood = "Astoria"
+lat = 40.766104
+lon = -73.913579
+what_helps = "Clean and set up the pantry."
+who = "Sign up on the pantry's form."
+link = "https://www.astoriafoodpantry.com/volunteer-schedule.html"
+checked = "2026-12-08"
+
+[[shift]]
+id = "astoria-pantry-saturday"
+group = "Astoria Food Pantry"
+title = "Pantry volunteer shifts"
+filters = ["feed_people"]
+days = ["sat"]
+every = "Several days a week"
+start = "08:00"
+end = "13:30"
+where = "25-82 Steinway Street, Astoria, NY 11103"
+neighborhood = "Astoria"
+lat = 40.766104
+lon = -73.913579
+what_helps = "Pack groceries and make deliveries."
+who = "Sign up on the pantry's form."
+link = "https://www.astoriafoodpantry.com/volunteer-schedule.html"
+checked = "2026-12-08"
+
+# Holy Apostles Soup Kitchen: read from its volunteer page, 2026-12-08 (no age rule stated).
+
+[[shift]]
+id = "holy-apostles-soup-kitchen"
+group = "Holy Apostles Soup Kitchen"
+title = "Soup kitchen meal service"
+filters = ["feed_people"]
+days = ["mon", "tue", "wed", "thu", "fri"]
+start = "09:00"
+end = "11:30"
+where = "296 9th Avenue, New York, NY 10001"
+neighborhood = "Chelsea"
+lat = 40.74927
+lon = -73.99882
+what_helps = "Help serve a hot meal."
+who = "Sign up ahead online."
+link = "https://holyapostlesnyc.org/get-involved/volunteer/"
+checked = "2026-12-08"
+
+# Xavier Mission clothing room: read from its program page, 2026-12-08 (weekly Thursday sorting only; Sundays are not weekly).
+
+[[shift]]
+id = "xavier-clothing-thursday"
+group = "Xavier Mission"
+title = "Clothing room sorting"
+filters = ["help_neighbors"]
+days = ["thu"]
+start = "16:00"
+end = "18:00"
+where = "55 West 15th Street, New York, NY 10011"
+neighborhood = "Chelsea"
+lat = 40.737868
+lon = -73.995584
+what_helps = "Sort donated clothing for neighbors in need."
+who = "Sign up ahead on their page."
+link = "https://xaviermission.org/program/clothingroom/"
+checked = "2026-12-08"
+

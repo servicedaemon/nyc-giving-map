@@ -1,0 +1,62 @@
+# Venues our sources name without an address, and where they are.
+# Each address was confirmed by a person; `source` says who and when.
+# A listing whose address is just one of these names (or starts with one, before a comma) is placed here.
+# To add one: name, address, source; `also` lists other spellings the sources use.
+
+[[venue]]
+name = "Trinity Commons"
+address = "76 Trinity Place, New York, NY 10006"
+source = "Ava, 2026-12-08"
+
+[[venue]]
+name = "CBE Social Hall"
+address = "274 Garfield Place, Brooklyn, NY 11215"
+source = "Ava, 2026-12-08"
+
+[[venue]]
+name = "Liz's Book Bar"
+address = "315 Smith Street, Brooklyn, NY 11231"
+source = "Ava, 2026-12-08"
+
+# Confirmed by Ava on 2026-12-08 from the suggest-venues page (OpenStreetMap, the calendar's own address,
+# or the venue's own site, as noted).
+
+[[venue]]
+name = "Interference Archive"
+address = "314 7th Street, Brooklyn, NY 11215"
+source = "OpenStreetMap; confirmed by Ava, 2026-12-08"
+
+[[venue]]
+name = "Another World"
+address = "629 Nostrand Avenue, Brooklyn, NY 11216"
+source = "OpenStreetMap; confirmed by Ava, 2026-12-08"
+
+# School of American Ballet (165 West 65th Street) is left off on purpose: its calendar names the school as the
+# place of events held elsewhere (its Nutcracker Family Benefit is at the David H. Koch Theater, per sab.org).
+
+[[venue]]
+name = "Stephen Wise Free Synagogue"
+address = "30 West 68th Street, New York, NY 10023"
+source = "swfs.org; confirmed by Ava, 2026-12-08"
+
+[[venue]]
+name = "Woodbine"
+address = "585 Woodward Avenue, Ridgewood, NY 11385"
+source = "Woodbine's Ridgewood space (moved from Woodbine Street around 2020); confirmed by Ava, 2026-12-08"
+
+[[venue]]
+name = "Annand Kitchen – Basement"
+address = "865 Madison Avenue, New York, NY 10021"
+source = "St. James' Church, whose calendar lists it; confirmed by Ava, 2026-12-08"
+
+[[venue]]
+# Listed with its school: a room name this generic could be at any school.
+name = "Main Building Cafeteria and Annex Lobby, P.S. / I.S. 30 - The Mary White Ovington School"
+address = "7002 4th Avenue, Brooklyn, NY 11209"
+source = "the school's calendar address; confirmed by Ava, 2026-12-08"
+
+[[venue]]
+name = "Avrililly's Creamery"
+also = ["Avrilililly's Creamery"]
+address = "1610 Amsterdam Avenue, New York, NY"
+source = "directory listings only (atly, MapQuest); confirmed by Ava, 2026-12-08"

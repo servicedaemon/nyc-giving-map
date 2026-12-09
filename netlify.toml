@@ -1,0 +1,19 @@
+# The map's own Netlify site (nyc-giving-map). tools/deploy_site.sh deploys build/site, a copy of site/
+# without its tests; `netlify dev` serves site/ directly.
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/tiles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Local preview (pm "NYC Giving Map" runs `netlify dev` on its assigned port, 43286). Netlify Dev runs the
+# functions and passes everything else to tools/serve.py, because its own file server ignores the byte
+# ranges the tile file is read in.
+[dev]
+  framework = "#custom"
+  command = "uv run python tools/serve.py site --port 43287"
+  targetPort = 43287
+  autoLaunch = false

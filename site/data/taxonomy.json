@@ -1,0 +1,166 @@
+{
+ "tabs": [
+  {
+   "key": "volunteer",
+   "label": "Volunteer",
+   "color": "#ffb23e",
+   "unit_one": "shift",
+   "unit_many": "shifts"
+  },
+  {
+   "key": "donate",
+   "label": "Donate",
+   "color": "#49d39b",
+   "unit_one": "place",
+   "unit_many": "places"
+  },
+  {
+   "key": "fundraisers",
+   "label": "Attend a fundraiser",
+   "color": "#a98bff",
+   "unit_one": "fundraiser",
+   "unit_many": "fundraisers"
+  }
+ ],
+ "filters": {
+  "volunteer": [
+   {
+    "key": "feed_people",
+    "label": "Feed people",
+    "covers": "pantries, soup kitchens",
+    "night_color": "#ffb23e",
+    "day_color": "#e07f00"
+   },
+   {
+    "key": "care_for_parks",
+    "label": "Care for parks",
+    "covers": "planting, cleanups",
+    "night_color": "#49d39b",
+    "day_color": "#1f9e6a"
+   },
+   {
+    "key": "help_neighbors",
+    "label": "Help neighbors",
+    "covers": "grocery runs, fridges, mutual aid",
+    "night_color": "#3ec9de",
+    "day_color": "#0f9fb5"
+   },
+   {
+    "key": "teach_mentor",
+    "label": "Teach & mentor",
+    "covers": "tutoring, reading, mentoring",
+    "night_color": "#8fb8ff",
+    "day_color": "#3f74d6"
+   },
+   {
+    "key": "shelters_seniors",
+    "label": "Shelters & seniors",
+    "covers": "shelter meals, senior visits",
+    "night_color": "#ff5f93",
+    "day_color": "#e0336f"
+   },
+   {
+    "key": "organize",
+    "label": "Organize",
+    "covers": "phone banks, rallies, tenant groups",
+    "night_color": "#a98bff",
+    "day_color": "#7b55f0"
+   }
+  ],
+  "donate": [
+   {
+    "key": "food",
+    "label": "Food",
+    "covers": "pantries, fridges, food drives",
+    "night_color": "#ffb23e",
+    "day_color": "#e07f00"
+   },
+   {
+    "key": "clothes",
+    "label": "Coats & clothes",
+    "covers": "clothing closets, coat drives",
+    "night_color": "#8fb8ff",
+    "day_color": "#3f74d6"
+   },
+   {
+    "key": "toys",
+    "label": "Toys & books",
+    "covers": "toy drives, kids’ books, school supplies",
+    "night_color": "#ff5f93",
+    "day_color": "#e0336f"
+   },
+   {
+    "key": "baby",
+    "label": "Baby supplies",
+    "covers": "diapers, formula, wipes",
+    "night_color": "#49d39b",
+    "day_color": "#1f9e6a"
+   },
+   {
+    "key": "hygiene",
+    "label": "Personal care",
+    "covers": "toiletries, socks, period products",
+    "night_color": "#3ec9de",
+    "day_color": "#0f9fb5"
+   },
+   {
+    "key": "give_blood",
+    "label": "Give blood",
+    "covers": "blood drives and buses",
+    "night_color": "#ff6f48",
+    "day_color": "#e04420"
+   },
+   {
+    "key": "money",
+    "label": "Money",
+    "covers": "groups that take gifts online",
+    "night_color": "#e0b84f",
+    "day_color": "#c08a00"
+   }
+  ],
+  "fundraisers": [
+   {
+    "key": "benefit_shows",
+    "label": "Benefit shows",
+    "covers": "concerts, comedy, drag nights",
+    "night_color": "#a98bff",
+    "day_color": "#7b55f0"
+   },
+   {
+    "key": "food_for_a_cause",
+    "label": "Food for a cause",
+    "covers": "bake sales, dinners, restaurant nights",
+    "night_color": "#ffb23e",
+    "day_color": "#e07f00"
+   },
+   {
+    "key": "games_trivia",
+    "label": "Games & trivia",
+    "covers": "trivia, bingo, tournaments",
+    "night_color": "#3ec9de",
+    "day_color": "#0f9fb5"
+   },
+   {
+    "key": "runs_walks",
+    "label": "Runs & walks",
+    "covers": "5Ks, walkathons, bike rides",
+    "night_color": "#49d39b",
+    "day_color": "#1f9e6a"
+   },
+   {
+    "key": "galas_auctions",
+    "label": "Galas & auctions",
+    "covers": "dinners, silent auctions",
+    "night_color": "#e0b84f",
+    "day_color": "#c08a00"
+   },
+   {
+    "key": "matching",
+    "label": "Matching campaigns",
+    "covers": "gifts doubled until a deadline",
+    "night_color": "#ff5f93",
+    "day_color": "#e0336f"
+   }
+  ]
+ }
+}

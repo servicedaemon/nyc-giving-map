@@ -1,0 +1,403 @@
+# Groups taking donations year-round (the Donate tab), checked by hand from each group's own page.
+# Field names are fixed (see src/givingmap/registry.py). Hours and "takes" come only from the group's page.
+# ein: set for registered charities; `uv run python -m givingmap check-groups` checks it with ProPublica.
+# neighborhood_group = true: only for a mutual-aid group known not to be a charity; the card then says so.
+# Leave it out when unsure: a missing EIN says nothing about a group.
+# Curated 2026-12-08 from each group's own page. Draft by a research helper, vetted by Claude.
+
+[[group]]
+id = "pots-bronx"
+title = "Part of the Solution (POTS)"
+filters = ["food", "hygiene", "baby", "money"]
+where = "2759 Webster Avenue, Bronx, NY 10458"
+neighborhood = "Fordham"
+lat = 40.865854
+lon = -73.88667
+takes = "Non-perishable food, toiletries, diapers, formula, wipes, new socks and underwear, feminine hygiene products."
+link = "https://www.potsbronx.org/ways-to-give/"
+ein = "133425071"
+checked = "2026-12-08"
+
+[[group]]
+id = "green-tree-textiles-bronx"
+title = "Green Tree Textiles (Bronx warehouse)"
+filters = ["clothes"]
+where = "1375 Lafayette Avenue, Bronx, NY 10474"
+neighborhood = "Hunts Point"
+lat = 40.817582
+lon = -73.883755
+takes = "Clothing, shoes, clothing accessories, sheets, towels, handbags. Warehouse drop-off by appointment only."
+link = "https://www.greentreetextiles.org/donation-locations/"
+checked = "2026-12-08"
+
+[[group]]
+id = "the-door-baby-supplies"
+title = "The Door"
+filters = ["baby", "money"]
+where = "555 Broome Street, New York, NY 10013"
+neighborhood = "SoHo"
+lat = 40.724128
+lon = -74.005145
+takes = "New, unopened diapers, baby wipes, formula, soap, lotion, detergent, bottles, pacifiers, bibs."
+link = "https://www.door.org/baby-supplies"
+ein = "136127348"
+checked = "2026-12-08"
+
+[[group]]
+id = "little-essentials"
+title = "Little Essentials"
+filters = ["baby", "toys", "clothes"]
+where = "1 Brooklyn Navy Yard, Brooklyn, NY 11205"
+neighborhood = "New York Navy Yard"
+lat = 40.698477
+lon = -73.967365
+takes = "Diapers, wipes, baby clothes to 5T, books, small toys, car seats, strollers, Pack n Plays, bassinets. By appointment."
+link = "https://little-essentials.squarespace.com/donate-items-now"
+ein = "275281758"
+checked = "2026-12-08"
+
+[[group]]
+id = "brooklyn-book-bodega"
+title = "Brooklyn Book Bodega"
+filters = ["toys", "money"]
+where = "141 Flushing Avenue, Brooklyn, NY 11205"
+neighborhood = "New York Navy Yard"
+lat = 40.698574
+lon = -73.971151
+hours = "Any time the lobby is open"
+takes = "New and gently used books for ages 0 to 18, including dual language books."
+link = "https://www.brooklynbookbodega.org/book-drop-location"
+ein = "833811732"
+checked = "2026-12-08"
+
+[[group]]
+id = "camp-friendship-pantry"
+title = "Camp Friendship Food Pantry"
+filters = ["food", "baby", "hygiene", "money"]
+where = "339 8th Street, Brooklyn, NY 11215"
+neighborhood = "Park Slope"
+lat = 40.669078
+lon = -73.98377
+hours = "Drop-off Fri, 6 PM to 7 PM, and Sat, 9 AM to 12:30 PM"
+takes = "Canned tuna, salmon and chicken, rice, pasta, tomato sauce, cereal, shelf-stable milk, beans, diapers, period products."
+link = "https://camp-friendship.squarespace.com/pantry"
+ein = "510187589"
+checked = "2026-12-08"
+
+[[group]]
+id = "chips-park-slope"
+title = "CHiPS"
+filters = ["food", "baby", "hygiene", "money"]
+where = "200 4th Avenue, Brooklyn, NY 11215"
+neighborhood = "Gowanus"
+lat = 40.678344
+lon = -73.982848
+hours = "Mon to Fri, 9 AM to 4 PM"
+takes = "Non-perishable pantry items, sandwiches, snacks, diapers sizes 1 to 4, baby wipes, cleaning wipes."
+link = "https://www.chipsonline.org/in-kind"
+ein = "112449994"
+checked = "2026-12-08"
+
+[[group]]
+id = "expecting-relief"
+title = "Expecting Relief"
+filters = ["money"]
+where = "2832 Fulton Street, Brooklyn, NY 11207"
+neighborhood = "Cypress Hills"
+lat = 40.678138
+lon = -73.890067
+link = "https://www.expectingrelief.org/support-donate"
+ein = "364722105"
+checked = "2026-12-08"
+
+[[group]]
+id = "housing-works-park-slope"
+title = "Housing Works Park Slope Thrift Shop"
+filters = ["clothes", "toys", "money"]
+where = "266 5th Avenue, Brooklyn, NY 11215"
+neighborhood = "Park Slope"
+lat = 40.67483
+lon = -73.981968
+hours = "Mon to Sat, 12 PM to 7 PM, Sun, 12 PM to 5 PM"
+takes = "Clothing, accessories, shoes, jewelry, housewares, and up to two boxes of books per person."
+link = "https://www.housingworks.org/donate/store-drop-offs"
+ein = "133584089"
+checked = "2026-12-08"
+
+[[group]]
+id = "brooklyn-rescue-mission"
+title = "Brooklyn Rescue Mission Urban Harvest Center"
+filters = ["money"]
+where = "426 Decatur Street, Brooklyn, NY 11233"
+neighborhood = "Bedford-Stuyvesant"
+lat = 40.682124
+lon = -73.925738
+link = "https://www.brmuhc.org"
+ein = "320019367"
+checked = "2026-12-08"
+
+[[group]]
+id = "bread-and-life"
+title = "St. John's Bread & Life"
+filters = ["money"]
+where = "795 Lexington Avenue, Brooklyn, NY 11221"
+neighborhood = "Bedford-Stuyvesant"
+lat = 40.690451
+lon = -73.928911
+link = "https://www.breadandlife.org/get-involved/ways-to-give/"
+checked = "2026-12-08"
+
+[[group]]
+id = "bowery-mission"
+title = "The Bowery Mission"
+filters = ["clothes", "hygiene", "food", "money"]
+where = "227 Bowery, New York, NY 10002"
+neighborhood = "Lower East Side"
+lat = 40.721989
+lon = -73.992853
+hours = "Mon to Sun, 9:30 AM to 12 PM and 2:30 PM to 4:30 PM"
+takes = "New socks and underwear, clean clothing and shoes, travel-size hygiene items, baby wipes."
+link = "https://www.bowery.org/donate/donate-goods/"
+checked = "2026-12-08"
+
+[[group]]
+id = "bottomless-closet"
+title = "Bottomless Closet"
+filters = ["clothes", "hygiene", "money"]
+where = "1 West 34th Street, 5th Floor, New York, NY 10001"
+neighborhood = "Midtown West"
+lat = 40.748881
+lon = -73.984937
+hours = "Tue to Thu, 9 AM to 5 PM"
+takes = "Women's professional clothing, winter coats, handbags, flat shoes, unopened toiletries and personal care products."
+link = "https://www.bottomlesscloset.org/get-involved/give-clothing/"
+ein = "134037622"
+checked = "2026-12-08"
+
+[[group]]
+id = "covenant-house-new-york"
+title = "Covenant House New York"
+filters = ["clothes", "hygiene", "baby", "money"]
+where = "460 West 41st Street, New York, NY 10036"
+neighborhood = "Hell's Kitchen"
+lat = 40.758543
+lon = -73.995577
+takes = "New, unused clothing, sneakers, underwear, toiletries, baby wipes, formula, coats. Email first for approval."
+link = "https://ny.covenanthouse.org/get-involved/ways-to-give/"
+checked = "2026-12-08"
+
+[[group]]
+id = "holy-apostles-soup-kitchen"
+title = "Holy Apostles Soup Kitchen"
+filters = ["money"]
+where = "296 9th Avenue, New York, NY 10001"
+neighborhood = "Chelsea"
+lat = 40.74927
+lon = -73.99882
+link = "https://holyapostlesnyc.org/get-involved/donate/"
+ein = "132892297"
+checked = "2026-12-08"
+
+[[group]]
+id = "broadway-community"
+title = "Broadway Community"
+filters = ["money"]
+where = "601 West 114th Street, New York, NY 10025"
+neighborhood = "Morningside Heights"
+lat = 40.807093
+lon = -73.965198
+link = "https://www.broadwaycommunity.org/donate"
+ein = "133652817"
+checked = "2026-12-08"
+
+[[group]]
+id = "astoria-food-pantry"
+title = "Astoria Food Pantry"
+filters = ["food", "baby", "hygiene", "clothes", "money"]
+where = "25-82 Steinway Street, Astoria, NY 11103"
+neighborhood = "Astoria"
+lat = 40.766104
+lon = -73.913579
+hours = "Mon 7 to 11 AM and 6 to 8 PM, Tue 3 to 4 PM and 5:30 to 7:30 PM, Wed 11:30 AM to 2:30 PM and 4:30 to 6:30 PM, Thu 4 to 9 PM, Sat 8 AM to 1:30 PM. Clothes only last Sun of the month, 11 AM to 2 PM."
+takes = "Unopened food, diapers, wipes, formula, menstrual pads, hygiene products, reusable bags, pet food. Clothes last Sunday monthly."
+link = "https://www.astoriafoodpantry.com/donate-physical-items.html"
+ein = "862548475"
+checked = "2026-12-08"
+
+[[group]]
+id = "grace-church-whitestone"
+title = "Grace Episcopal Church of Whitestone Food Pantry"
+filters = ["food", "clothes"]
+where = "14-15 Clintonville Street, Whitestone, NY 11357"
+neighborhood = "Whitestone"
+lat = 40.78919
+lon = -73.811009
+hours = "Tue to Thu, 9 AM to 12 PM"
+takes = "Cereal, rice, canned tuna, peanut butter, oatmeal, canned fruit and vegetables, beans, pasta and sauce."
+link = "https://gracechurchwhitestone.org/food-pantry"
+checked = "2026-12-08"
+
+[[group]]
+id = "hopeline-bronx"
+title = "The HopeLine"
+filters = ["baby", "food", "clothes", "toys", "hygiene", "money"]
+where = "884 East 163rd Street, Bronx, NY 10459"
+neighborhood = "Longwood"
+lat = 40.820739
+lon = -73.898526
+hours = "Mon to Thu, 9 AM to 5 PM"
+takes = "Diapers, baby food, formula, feminine products, canned food, children's clothing and shoes, books, small toys."
+link = "https://thehopeline.org/donate-items/"
+checked = "2026-12-08"
+
+[[group]]
+id = "khcc-kingsbridge-heights"
+title = "Kingsbridge Heights Community Center"
+filters = ["food", "clothes", "money"]
+where = "3101 Kingsbridge Terrace, Bronx, NY 10463"
+neighborhood = "Kingsbridge"
+lat = 40.877609
+lon = -73.900631
+takes = "Coats in good or new condition, non-perishable food."
+link = "https://www.khcc-nyc.org/donate"
+ein = "132813809"
+checked = "2026-12-08"
+
+[[group]]
+id = "icna-relief-jamaica"
+title = "ICNA Relief New York, Jamaica Food Pantry"
+filters = ["food", "clothes", "hygiene", "money"]
+where = "87-91 144th Street, Jamaica, NY 11435"
+neighborhood = "Jamaica"
+lat = 40.704519
+lon = -73.811595
+takes = "Food, clothes, hygiene kits."
+link = "https://www.icnarelief.org/ny2/end-hunger/"
+ein = "043810161"
+checked = "2026-12-08"
+
+[[group]]
+id = "xavier-mission-clothing-room"
+title = "Xavier Mission Clothing Room"
+filters = ["clothes", "hygiene", "money"]
+where = "55 West 15th Street, New York, NY 10011"
+neighborhood = "Chelsea"
+lat = 40.737868
+lon = -73.995584
+hours = "Sun, 8 AM to 6 PM. Mon to Fri, 10 AM to 6 PM. Sat, 11 AM to 6 PM"
+takes = "Clean new or gently used clothing, shoes, coats, travel-size toiletries."
+link = "https://xaviermission.org/program/clothingroom/"
+ein = "453763576"
+checked = "2026-12-08"
+
+[[group]]
+id = "st-marys-clothing-drive"
+title = "St. Mary's Clothing Drive"
+filters = ["clothes"]
+where = "230 Classon Ave, Brooklyn, NY 11205"
+neighborhood = "Clinton Hill"
+lat = 40.69277
+lon = -73.96111
+hours = "Mon to Sat, 7 AM to 4 PM"
+takes = "Clothing, jackets, shoes, boots, linens, towels, bags, scarves, hats. No furniture, electronics or books."
+link = "https://www.stmarysclothingdrive.com/"
+checked = "2026-12-08"
+
+[[group]]
+id = "christ-church-riverdale-pantry"
+title = "Christ Church Riverdale Food Pantry"
+filters = ["food", "money"]
+where = "5040 Henry Hudson Parkway East, Bronx, NY 10471"
+neighborhood = "Riverdale"
+lat = 40.899188
+lon = -73.906362
+hours = "Sun, and Mon to Thu, 9 AM to 1 PM"
+takes = "Canned fruits, vegetables, beans, meats and fish, pasta, cereal and rice."
+link = "https://christchurchriverdale.org/Ministries/food-justice.html"
+checked = "2026-12-08"
+
+[[group]]
+id = "st-lukes-thrift-shop"
+title = "St. Luke's Thrift Shop (St. Luke in the Fields)"
+filters = ["clothes"]
+where = "487 Hudson Street, New York, NY 10014"
+neighborhood = "West Village"
+lat = 40.732605
+lon = -74.006719
+hours = "Wed to Sat, 11 AM to 5 PM"
+takes = "Clothing, small household items and accessories."
+link = "https://www.stlukeinthefields.org/about/thrift-shop/"
+checked = "2026-12-08"
+
+[[group]]
+id = "housing-works-chelsea"
+title = "Housing Works Chelsea Thrift Shop"
+filters = ["clothes", "toys", "money"]
+where = "143 W 17th St, New York, NY 10011"
+neighborhood = "Chelsea"
+lat = 40.740206
+lon = -73.997099
+hours = "Mon to Sat, 11 AM to 7 PM, Sun, 12 PM to 5 PM"
+takes = "Clothing, accessories, shoes, jewelry, housewares, and up to two boxes of books per person."
+link = "https://www.housingworks.org/donate/store-drop-offs"
+ein = "133584089"
+checked = "2026-12-08"
+
+[[group]]
+id = "housing-works-brooklyn-heights"
+title = "Housing Works Brooklyn Heights Thrift Shop"
+filters = ["clothes", "toys", "money"]
+where = "150 Montague St, Brooklyn, NY 11201"
+neighborhood = "Brooklyn Heights"
+lat = 40.694322
+lon = -73.993314
+hours = "Mon to Sat, 12 PM to 7 PM, Sun, 12 PM to 5 PM"
+takes = "Clothing, accessories, shoes, jewelry, housewares, and up to two boxes of books per person."
+link = "https://www.housingworks.org/donate/store-drop-offs"
+ein = "133584089"
+checked = "2026-12-08"
+
+[[group]]
+id = "one-love-fridge-gowanus"
+title = "One Love Community Fridge (Gowanus)"
+filters = ["food"]
+where = "303 Bond Street, Brooklyn, NY 11231"
+neighborhood = "Gowanus"
+lat = 40.680056
+lon = -73.989233
+link = "https://www.onelovecommunityfridge.org/fridges"
+checked = "2026-12-08"
+
+[[group]]
+id = "one-love-fridge-tompkins"
+title = "One Love Community Fridge (Tompkins Ave, Bed-Stuy)"
+filters = ["food"]
+where = "343 Tompkins Ave, Brooklyn, NY 11216"
+neighborhood = "Bedford-Stuyvesant"
+lat = 40.686086
+lon = -73.944193
+link = "https://www.onelovecommunityfridge.org/fridges"
+checked = "2026-12-08"
+
+[[group]]
+id = "one-love-fridge-uws"
+title = "One Love Community Fridge (Upper West Side)"
+filters = ["food"]
+where = "801 Amsterdam Ave, New York, NY 10025"
+neighborhood = "Upper West Side"
+lat = 40.796091
+lon = -73.968515
+link = "https://www.onelovecommunityfridge.org/fridges"
+checked = "2026-12-08"
+
+[[group]]
+id = "one-love-fridge-nostrand"
+title = "One Love Community Fridge (Crown Heights)"
+filters = ["food"]
+where = "577 Nostrand Ave, Brooklyn, NY 11216"
+neighborhood = "Crown Heights"
+lat = 40.677467
+lon = -73.94954
+link = "https://www.onelovecommunityfridge.org/fridges"
+checked = "2026-12-08"
+

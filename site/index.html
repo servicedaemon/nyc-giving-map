@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Through artofservice.nyc the page is /giving-map/; without the slash every relative path would miss. A
+     redirect there loops (both spellings match one proxy rule), so the page adds the slash itself, first. -->
+<script>if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Giving Map</title>
+<meta name="description" content="Real ways to give back in New York City this week: volunteer shifts, fundraisers, and drives and groups taking donations, on one map.">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/pmtiles.js"></script>
+<script src="vendor/basemaps.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="app day" id="app">
+  <a class="home" href="https://artofservice.nyc/">Return to HaecceitasElf</a>
+  <header class="head">
+    <h1 class="title"><span>NYC Giving<br>Map<span class="fish"><svg viewBox="-4 -8 124 96" aria-hidden="true"><g class="tail"><g fill-opacity=".9"><polygon points="46.0,40.0 40.0,33.0 30.0,20.0" fill="#ffc061"></polygon><polygon points="46.0,40.0 30.0,20.0 16.0,8.0" fill="#ffb23e"></polygon><polygon points="46.0,40.0 16.0,8.0 4.0,8.0" fill="#ffc061"></polygon><polygon points="46.0,40.0 4.0,8.0 8.0,22.0" fill="#ffb23e"></polygon><polygon points="46.0,40.0 8.0,22.0 20.0,34.0" fill="#ffc061"></polygon><polygon points="46.0,40.0 20.0,34.0 30.0,40.0" fill="#ffb23e"></polygon><g stroke="#80591f" stroke-opacity=".34" stroke-width=".55"><line x1="46" y1="40" x2="40.0" y2="33.0"></line><line x1="46" y1="40" x2="30.0" y2="20.0"></line><line x1="46" y1="40" x2="16.0" y2="8.0"></line><line x1="46" y1="40" x2="4.0" y2="8.0"></line><line x1="46" y1="40" x2="8.0" y2="22.0"></line><line x1="46" y1="40" x2="20.0" y2="34.0"></line><line x1="46" y1="40" x2="30.0" y2="40.0"></line></g></g><g fill-opacity=".9"><polygon points="46.0,40.0 30.0,40.0 20.0,46.0" fill="#ffb74a"></polygon><polygon points="46.0,40.0 20.0,46.0 8.0,58.0" fill="#e09d37"></polygon><polygon points="46.0,40.0 8.0,58.0 4.0,72.0" fill="#ffb74a"></polygon><polygon points="46.0,40.0 4.0,72.0 16.0,72.0" fill="#e09d37"></polygon><polygon points="46.0,40.0 16.0,72.0 30.0,60.0" fill="#ffb74a"></polygon><polygon points="46.0,40.0 30.0,60.0 40.0,47.0" fill="#e09d37"></polygon><g stroke="#80591f" stroke-opacity=".34" stroke-width=".55"><line x1="46" y1="40" x2="30.0" y2="40.0"></line><line x1="46" y1="40" x2="20.0" y2="46.0"></line><line x1="46" y1="40" x2="8.0" y2="58.0"></line><line x1="46" y1="40" x2="4.0" y2="72.0"></line><line x1="46" y1="40" x2="16.0" y2="72.0"></line><line x1="46" y1="40" x2="30.0" y2="60.0"></line><line x1="46" y1="40" x2="40.0" y2="47.0"></line></g></g></g><g fill-opacity=".9"><polygon points="70.0,21.0 56.0,24.0 56.0,10.0" fill="#ffbb55"></polygon><polygon points="70.0,21.0 56.0,10.0 64.0,0.0" fill="#f0a73a"></polygon><polygon points="70.0,21.0 64.0,0.0 76.0,-2.0" fill="#ffbb55"></polygon><polygon points="70.0,21.0 76.0,-2.0 86.0,6.0" fill="#f0a73a"></polygon><polygon points="70.0,21.0 86.0,6.0 86.0,19.0" fill="#ffbb55"></polygon><g stroke="#80591f" stroke-opacity=".34" stroke-width=".55"><line x1="70" y1="21" x2="56.0" y2="24.0"></line><line x1="70" y1="21" x2="56.0" y2="10.0"></line><line x1="70" y1="21" x2="64.0" y2="0.0"></line><line x1="70" y1="21" x2="76.0" y2="-2.0"></line><line x1="70" y1="21" x2="86.0" y2="6.0"></line><line x1="70" y1="21" x2="86.0" y2="19.0"></line></g></g><polygon points="82.0,37.0 98.0,38.5 95.0,33.5" fill="#ffe4bc"></polygon><polygon points="98.0,38.5 114.0,40.0 108.0,30.0" fill="#e5a038"></polygon><polygon points="98.0,38.5 108.0,30.0 95.0,33.5" fill="#ffca7b"></polygon><polygon points="82.0,37.0 95.0,33.5 89.5,29.5" fill="#ffdca7"></polygon><polygon points="95.0,33.5 108.0,30.0 97.0,22.0" fill="#eda63a"></polygon><polygon points="95.0,33.5 97.0,22.0 89.5,29.5" fill="#ffca7a"></polygon><polygon points="82.0,37.0 89.5,29.5 82.5,27.5" fill="#ffe4bb"></polygon><polygon points="89.5,29.5 97.0,22.0 83.0,18.0" fill="#ffb84e"></polygon><polygon points="89.5,29.5 83.0,18.0 82.5,27.5" fill="#ffcb7d"></polygon><polygon points="82.0,37.0 82.5,27.5 75.0,28.0" fill="#ffe3b8"></polygon><polygon points="82.5,27.5 83.0,18.0 68.0,19.0" fill="#ffb74b"></polygon><polygon points="82.5,27.5 68.0,19.0 75.0,28.0" fill="#ffca7b"></polygon><polygon points="82.0,37.0 75.0,28.0 68.5,30.5" fill="#ffe3b9"></polygon><polygon points="75.0,28.0 68.0,19.0 55.0,24.0" fill="#f7ac3c"></polygon><polygon points="75.0,28.0 55.0,24.0 68.5,30.5" fill="#ffc774"></polygon><polygon points="82.0,37.0 68.5,30.5 64.0,34.5" fill="#ffe5bf"></polygon><polygon points="68.5,30.5 55.0,24.0 46.0,32.0" fill="#ffb649"></polygon><polygon points="68.5,30.5 46.0,32.0 64.0,34.5" fill="#ffc774"></polygon><polygon points="82.0,37.0 64.0,34.5 62.0,38.5" fill="#ffe2b7"></polygon><polygon points="64.0,34.5 46.0,32.0 42.0,40.0" fill="#ffb341"></polygon><polygon points="64.0,34.5 42.0,40.0 62.0,38.5" fill="#ffc876"></polygon><polygon points="82.0,37.0 62.0,38.5 64.0,43.0" fill="#ffdca8"></polygon><polygon points="62.0,38.5 42.0,40.0 46.0,49.0" fill="#e5a038"></polygon><polygon points="62.0,38.5 46.0,49.0 64.0,43.0" fill="#ffc164"></polygon><polygon points="82.0,37.0 64.0,43.0 68.5,47.0" fill="#ffe1b3"></polygon><polygon points="64.0,43.0 46.0,49.0 55.0,57.0" fill="#eca539"></polygon><polygon points="64.0,43.0 55.0,57.0 68.5,47.0" fill="#ffba51"></polygon><polygon points="82.0,37.0 68.5,47.0 75.0,49.5" fill="#ffe5bf"></polygon><polygon points="68.5,47.0 55.0,57.0 68.0,62.0" fill="#f7ac3c"></polygon><polygon points="68.5,47.0 68.0,62.0 75.0,49.5" fill="#ffb950"></polygon><polygon points="82.0,37.0 75.0,49.5 82.5,50.0" fill="#ffdead"></polygon><polygon points="75.0,49.5 68.0,62.0 83.0,63.0" fill="#eaa339"></polygon><polygon points="75.0,49.5 83.0,63.0 82.5,50.0" fill="#ffbb54"></polygon><polygon points="82.0,37.0 82.5,50.0 89.5,48.0" fill="#ffe2b7"></polygon><polygon points="82.5,50.0 83.0,63.0 97.0,59.0" fill="#df9b36"></polygon><polygon points="82.5,50.0 97.0,59.0 89.5,48.0" fill="#ffc266"></polygon><polygon points="82.0,37.0 89.5,48.0 95.0,43.5" fill="#ffe3b9"></polygon><polygon points="89.5,48.0 97.0,59.0 108.0,50.0" fill="#e09d37"></polygon><polygon points="89.5,48.0 108.0,50.0 95.0,43.5" fill="#ffbb55"></polygon><polygon points="82.0,37.0 95.0,43.5 98.0,38.5" fill="#ffdca8"></polygon><polygon points="95.0,43.5 108.0,50.0 114.0,40.0" fill="#c1872f"></polygon><polygon points="95.0,43.5 114.0,40.0 98.0,38.5" fill="#ffbe5b"></polygon><g fill="none" stroke="#80591f" stroke-opacity=".36" stroke-width=".6" stroke-linejoin="round"><polygon points="82.0,37.0 98.0,38.5 95.0,33.5"></polygon><polygon points="98.0,38.5 114.0,40.0 108.0,30.0 95.0,33.5"></polygon><polygon points="82.0,37.0 95.0,33.5 89.5,29.5"></polygon><polygon points="95.0,33.5 108.0,30.0 97.0,22.0 89.5,29.5"></polygon><polygon points="82.0,37.0 89.5,29.5 82.5,27.5"></polygon><polygon points="89.5,29.5 97.0,22.0 83.0,18.0 82.5,27.5"></polygon><polygon points="82.0,37.0 82.5,27.5 75.0,28.0"></polygon><polygon points="82.5,27.5 83.0,18.0 68.0,19.0 75.0,28.0"></polygon><polygon points="82.0,37.0 75.0,28.0 68.5,30.5"></polygon><polygon points="75.0,28.0 68.0,19.0 55.0,24.0 68.5,30.5"></polygon><polygon points="82.0,37.0 68.5,30.5 64.0,34.5"></polygon><polygon points="68.5,30.5 55.0,24.0 46.0,32.0 64.0,34.5"></polygon><polygon points="82.0,37.0 64.0,34.5 62.0,38.5"></polygon><polygon points="64.0,34.5 46.0,32.0 42.0,40.0 62.0,38.5"></polygon><polygon points="82.0,37.0 62.0,38.5 64.0,43.0"></polygon><polygon points="62.0,38.5 42.0,40.0 46.0,49.0 64.0,43.0"></polygon><polygon points="82.0,37.0 64.0,43.0 68.5,47.0"></polygon><polygon points="64.0,43.0 46.0,49.0 55.0,57.0 68.5,47.0"></polygon><polygon points="82.0,37.0 68.5,47.0 75.0,49.5"></polygon><polygon points="68.5,47.0 55.0,57.0 68.0,62.0 75.0,49.5"></polygon><polygon points="82.0,37.0 75.0,49.5 82.5,50.0"></polygon><polygon points="75.0,49.5 68.0,62.0 83.0,63.0 82.5,50.0"></polygon><polygon points="82.0,37.0 82.5,50.0 89.5,48.0"></polygon><polygon points="82.5,50.0 83.0,63.0 97.0,59.0 89.5,48.0"></polygon><polygon points="82.0,37.0 89.5,48.0 95.0,43.5"></polygon><polygon points="89.5,48.0 97.0,59.0 108.0,50.0 95.0,43.5"></polygon><polygon points="82.0,37.0 95.0,43.5 98.0,38.5"></polygon><polygon points="95.0,43.5 108.0,50.0 114.0,40.0 98.0,38.5"></polygon></g><defs><radialGradient id="g31" gradientUnits="userSpaceOnUse" cx="82" cy="37" r="40"><stop offset="0" stop-color="#fffbea" stop-opacity=".82"></stop><stop offset=".5" stop-color="#ffd99f" stop-opacity=".26"></stop><stop offset="1" stop-color="#ffb23e" stop-opacity="0"></stop></radialGradient></defs><polygon points="114.0,40.0 108.0,30.0 97.0,22.0 83.0,18.0 68.0,19.0 55.0,24.0 46.0,32.0 42.0,40.0 46.0,49.0 55.0,57.0 68.0,62.0 83.0,63.0 97.0,59.0 108.0,50.0" fill="url(#g31)"></polygon><g fill-opacity=".9"><polygon points="84.0,50.0 80.0,52.0 72.0,62.0" fill="#ffb546"></polygon><polygon points="84.0,50.0 72.0,62.0 80.0,66.0" fill="#db9935"></polygon><polygon points="84.0,50.0 80.0,66.0 90.0,58.0" fill="#ffb546"></polygon><g stroke="#80591f" stroke-opacity=".34" stroke-width=".55"><line x1="84" y1="50" x2="80.0" y2="52.0"></line><line x1="84" y1="50" x2="72.0" y2="62.0"></line><line x1="84" y1="50" x2="80.0" y2="66.0"></line><line x1="84" y1="50" x2="90.0" y2="58.0"></line></g></g><circle cx="101" cy="34" r="3.2" fill="#1b130c"></circle><circle cx="102.1" cy="32.9" r="1.02" fill="#fff" fill-opacity=".9"></circle></svg></span></span></h1>
+    <div class="rows">
+      <div class="bar">
+        <span class="ask" id="ask">What do you want to do?</span>
+        <nav class="tabs" aria-labelledby="ask"></nav>
+        <button class="add" type="button" aria-expanded="false" aria-controls="entry">Add an entry</button>
+        <div class="mode" role="group" aria-label="Map look">
+          <button data-mode="day" aria-pressed="true" title="Day map">☀</button>
+          <button data-mode="night" aria-pressed="false" title="Night map">☾</button>
+        </div>
+      </div>
+      <div class="sub">
+        <div class="filters" role="group" aria-label="Kinds"></div>
+        <div class="dates"><div class="when" aria-live="polite"></div><div class="range"></div></div>
+      </div>
+    </div>
+  </header>
+  <div class="frame">
+    <div class="map" id="map"></div>
+    <p class="credit"><a href="https://loiteringnyc.jaan.io/map">Some event data from Loitering NYC</a> · <a href="about.html">About</a></p>
+    <p class="thanks maplibregl-ctrl" id="thanks" hidden><a href="https://loiteringnyc.jaan.io/map">Special thanks to Jaan and Loitering NYC</a></p>
+    <p class="load-error" role="alert" hidden></p>
+    <form class="entry" id="entry" hidden>
+      <p>A way to give in New York City: a shift, a drive, a fundraiser, or a group that takes donations.</p>
+      <label for="entry-link">Link</label>
+      <input id="entry-link" name="link" type="url" required maxlength="500" placeholder="https://">
+      <label for="entry-note">One line about it (optional)</label>
+      <input id="entry-note" name="note" maxlength="200" placeholder="Coat drive at our church, through Dec 20">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <button class="send" type="submit">Send</button>
+      <p class="said" role="status"></p>
+    </form>
+  </div>
+  <!-- For Netlify to find the form when the site is deployed; the panel above posts the same fields. -->
+  <form name="entry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="link"><input name="note"><input name="bot-field">
+  </form>
+  <section class="sr-only" aria-label="Listings shown on the map"><ul class="list"></ul></section>
+</main>
+</body>
+</html>
