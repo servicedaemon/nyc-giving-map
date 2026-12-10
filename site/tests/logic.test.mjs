@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cardHTML, firsts, isDay, popupOffset, rangeLabel, spreadPins, togglePick, visible, whenLabel } from "../logic.js";
+import { cardHTML, firsts, fitShift, isDay, PIN, popupOffset, rangeLabel, spreadPins, startBounds, togglePick, visible, whenLabel } from "../logic.js";
 
 const TAX = JSON.parse(readFileSync(new URL("../data/taxonomy.json", import.meta.url), "utf8"));
 const D = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00Z`); // a New York calendar day
@@ -82,7 +82,16 @@ test("pins at the very same spot sit apart on a ring, and a pin alone stays put"
   const offsets = spreadPins([at("a", 40.7, -73.9), at("b", 40.7, -73.9), at("c", 40.7, -73.9), at("d", 40.8, -73.9)]);
   assert.equal(offsets.has("d"), false);
   const [a, b, c] = ["a", "b", "c"].map((id) => offsets.get(id));
-  for (const [p, q] of [[a, b], [a, c], [b, c]]) assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) >= 15);
+  const width = PIN + 2 * 2; // a dot and its 2 px edge on each side
+  for (const [p, q] of [[a, b], [a, c], [b, c]]) assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) >= width);
+});
+
+test("a card that runs off the map moves back inside, keeping its top-left edge when it can't all fit", () => {
+  const room = { left: 15, top: 50, right: 360, bottom: 800 };
+  assert.deepEqual(fitShift({ left: 20, top: 60, right: 300, bottom: 400 }, room), [0, 0]);
+  assert.deepEqual(fitShift({ left: -70, top: 297, right: 220, bottom: 610 }, room), [-85, 0]); // a phone, pin right of center
+  assert.deepEqual(fitShift({ left: 100, top: 300, right: 390, bottom: 900 }, room), [30, 100]);
+  assert.deepEqual(fitShift({ left: 0, top: 0, right: 400, bottom: 1000 }, room), [-15, -50]);
 });
 
 test("a moved pin's card opens over that pin", () => {
@@ -121,4 +130,20 @@ test("a card's link names its listing, so a click out can be counted", () => {
 test("a day is written YYYY-MM-DD", () => {
   assert.equal(isDay("2026-12-01"), true);
   for (const bad of [null, undefined, "", "2026-12", "12/01/2026", "2026-12-01T00:00", 20261201]) assert.equal(isDay(bad), false);
+});
+
+// Ava, 2026-12-10, with a Google Maps screenshot: "can we make sure the map starts a little more zoomed in?", framed
+// on "the area with icons". The map opens on the pins it shows first, not on all five boroughs.
+test("the map opens on the box around its pins, leaving out one far from the rest", () => {
+  const NYC = [[-74.2, 40.53], [-73.76, 40.91]];
+  assert.deepEqual(startBounds([], NYC), NYC, "no pins: the five boroughs");
+  // Today's Volunteer pins, Sunset Park to Astoria: all kept, the box just around them.
+  const city = [[-74.013, 40.71], [-73.99, 40.72], [-73.98, 40.68], [-73.96, 40.78], [-73.97, 40.661], [-73.914, 40.77], [-74.0, 40.784]];
+  assert.deepEqual(startBounds(city, NYC), [[-74.013, 40.661], [-73.914, 40.784]]);
+  // A Staten Island drop-off doesn't zoom the whole map back out.
+  assert.deepEqual(startBounds([...city, [-74.19, 40.53]], NYC), [[-74.013, 40.661], [-73.914, 40.784]]);
+  // Pins stacked on one spot still keep their neighbors a few blocks off.
+  const stacked = [[-73.96, 40.78], [-73.96, 40.78], [-73.96, 40.78], [-73.96, 40.78], [-73.97, 40.77], [-73.95, 40.785]];
+  assert.deepEqual(startBounds(stacked, NYC), [[-73.97, 40.77], [-73.95, 40.785]]);
+  assert.deepEqual(startBounds([[-73.95, 40.7]], NYC), [[-73.95, 40.7], [-73.95, 40.7]], "one pin: its spot (the map caps the zoom)");
 });

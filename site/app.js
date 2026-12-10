@@ -1,13 +1,15 @@
 // NYC Giving Map: wires the data, the menu and the map together. The rules live in logic.js.
 import * as maplibregl from "./vendor/maplibre-gl.mjs";
-import { addDays, cardHTML, ENTRY_SENT, esc, firsts, LOAD_ERROR, NOT_SENT, popupOffset, rangeLabel, REPORTED, spreadPins, todayNY, togglePick, visible, whenLabel } from "./logic.js";
+import { addDays, cardHTML, ENTRY_SENT, esc, firsts, fitShift, largerLabels, LOAD_ERROR, NOT_SENT, PIN, popupOffset, rangeLabel, REPORTED, spreadPins, startBounds, todayNY, togglePick, visible, whenLabel } from "./logic.js";
 import { REASONS } from "./reasons.js";
 
 const DAYS = 28; // the slider reaches four weeks
-const CARD_GAP = 12; // pixels between a pin and its card
+const LABEL_SCALE = 1.2; // the basemap's street and place names read small next to Google Maps' (Jaan, 2026-12-09)
+const CARD_GAP = PIN / 2 + 7; // pixels from a pin's center to its card: half the dot, its 2 px edge, then 5
 const THANKS_MS = 2200; // how long a reported card says thanks before it closes
 const ROOT = new URL(".", location.href).href;
 const app = document.getElementById("app");
+app.style.setProperty("--pin", `${PIN}px`);
 
 // The listings come from the site's function, which answers 503 until the first day is published. On any
 // failure the map still draws, with no pins and LOAD_ERROR over it.
@@ -84,7 +86,7 @@ function style(mode) {
     glyphs: `${ROOT}vendor/assets/fonts/{fontstack}/{range}.pbf`,
     sprite: `${ROOT}vendor/assets/sprites/v4/${flavor}`,
     sources: { protomaps: { type: "vector", url: `pmtiles://${ROOT}tiles/nyc.pmtiles`, attribution: ATTRIBUTION } },
-    layers: basemaps.layers("protomaps", basemaps.namedFlavor(flavor), { lang: "en" }),
+    layers: largerLabels(basemaps.layers("protomaps", basemaps.namedFlavor(flavor), { lang: "en" }), LABEL_SCALE),
   };
 }
 
@@ -111,12 +113,15 @@ const map = new maplibregl.Map({ container: "map", style: style("day"), center: 
 const thanks = document.getElementById("thanks");
 map.addControl({ onAdd: () => { thanks.hidden = false; return thanks; }, onRemove: () => thanks.remove() }, "bottom-right");
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+const NYC = [[-74.2, 40.53], [-73.76, 40.91]]; // the five boroughs: where the map opens when no pins show
 let framed = false;
 map.on("style.load", () => {
   if (state.mode === "night") nightColors(map);
   if (!framed) {
     framed = true;
-    map.fitBounds([[-74.2, 40.53], [-73.76, 40.91]], { padding: 18, duration: 0 });
+    const first = items.filter((item) => visible(item, current())).map((item) => [item.lon, item.lat]);
+    // Room at the bottom for the credits and attribution, on the right for the zoom buttons, on top for the phone's credit.
+    map.fitBounds(startBounds(first, NYC), { padding: { top: 48, bottom: 80, left: 36, right: 56 }, maxZoom: 13, duration: 0 });
   }
 });
 
@@ -126,6 +131,7 @@ const markers = items.map((item) => {
   const el = document.createElement("button");
   el.type = "button";
   el.className = "pin";
+  el.innerHTML = '<span class="dot"></span>'; // MapLibre moves the button; only the dot may scale or ease
   el.style.setProperty("--cd", f.day_color);
   el.style.setProperty("--cn", f.night_color);
   el.setAttribute("aria-label", item.occurrences ? `${item.title}, ${whenLabel(item, today)}` : `${item.title}, ${item.hours ?? "year-round"}`);
@@ -138,15 +144,14 @@ const markers = items.map((item) => {
   return { item, el, marker };
 });
 
-// A card that runs past the map's edge (a long one on a phone, or once it asks why) moves the map until it fits,
-// below the credit when the credit sits at the top.
+// A card that runs past the map's edge moves the map until it fits, below the credit when the credit sits at the
+// top. Long cards run off the bottom; on a phone, MapLibre opens a card beside a pin right of center, off the left.
 function keepInView(card) {
   const frame = map.getContainer().getBoundingClientRect();
   const credit = app.querySelector(".credit").getBoundingClientRect();
   const top = (credit.top < frame.top + 50 ? credit.bottom : frame.top) + 8;
-  const box = card.getBoundingClientRect();
-  const dy = box.top < top ? box.top - top : box.bottom > frame.bottom - 8 ? box.bottom - frame.bottom + 8 : 0;
-  if (dy) map.panBy([0, dy], { duration: 200 });
+  const [dx, dy] = fitShift(card.getBoundingClientRect(), { left: frame.left + 8, top, right: frame.right - 8, bottom: frame.bottom - 8 });
+  if (dx || dy) map.panBy([dx, dy], { duration: 200 });
 }
 
 // --- the menu

@@ -86,3 +86,48 @@ def test_a_standing_shift_has_its_own_id():
                           end=time(14, 30), where="1 Main St", lat=40.7, lon=-73.9, who=None, link="https://k.org",
                           checked=date(2026, 12, 8))
     assert expand(shift, date(2026, 12, 8), 14).members == ("standing-kitchen",)
+
+
+def volunteer_answer(**fields) -> dict:
+    return {"kind": "volunteer", "in_nyc": True, "runs_food_program": False, "filters": [], "title": "Dinner",
+            "group": None, "start": None, "end": None, "address": None, "neighborhood": None, "what_helps": None,
+            "who_can_come": None, "evidence": {"kind": "Join us", "date": None, "place": None},
+            "confidence": "high", **fields}
+
+
+@pytest.mark.parametrize("written, shown", [
+    # The four the model wrote into live decisions by 2026-12-10.
+    ("Families, individuals, youth, Deacons and fellow volunteers; sign-up not stated.",
+     "Families, individuals, youth, Deacons and fellow volunteers."),
+    ("Open to the public via the Mobilize event page; sign-up details not stated.",
+     "Open to the public via the Mobilize event page."),
+    ("Registration requested; CRS members are named, open participation not clearly stated.",
+     "Registration requested; CRS members are named."),
+    ("Youth activists; sign-up details not stated.", "Youth activists."),
+    ("Anyone 16 and up (sign-up not specified)", "Anyone 16 and up"),
+    ("Sign-up details not stated.", None),
+    ("Families and youth, sign-up not stated", "Families and youth."),
+    ("Open to all; sign-up: none stated.", "Open to all."),
+    ("Open to the public; details not disclosed.", "Open to the public."),
+    ("Youth groups; no sign-up details given.", "Youth groups."),
+    ("N/A", None),
+    ("None.", None),
+    # Facts a listing does state, which stay.
+    ("Anyone; walk-ins welcome.", "Anyone; walk-ins welcome."),
+    ("Bring gloves; tools not provided.", "Bring gloves; tools not provided."),
+    ("Meals are not given to volunteers, only guests.", "Meals are not given to volunteers, only guests."),
+])
+def test_a_card_never_says_what_the_listing_left_out(written, shown):
+    """A missing fact is a blank line on the card, never a note that it is missing (seen live 2026-12-10)."""
+    d = Decision.from_json(volunteer_answer(who_can_come=written, what_helps=written))
+    assert d.who_can_come == shown and d.what_helps == shown
+
+
+def test_a_one_line_fact_that_is_only_a_note_is_no_fact():
+    d = Decision.from_json(volunteer_answer(group="Unknown", neighborhood="Not specified", address="Not stated"))
+    assert d.group is None and d.neighborhood is None and d.address is None
+
+
+def test_a_title_loses_a_note_and_an_all_note_title_is_left_to_the_source():
+    assert Decision.from_json(volunteer_answer(title="Dinner (date not stated)")).title == "Dinner"
+    assert Decision.from_json(volunteer_answer(title="Unspecified event")).title == ""  # run.py shows the source's

@@ -82,7 +82,8 @@ export function whenLabel(listing, today) {
 }
 
 // Pins at the very same spot (one church's several programs) sit on a small ring around it, so each can be clicked.
-const PIN_GAP = 16; // pixels between neighbors on the ring: a pin and its white edge
+export const PIN = 16; // a pin's dot, in pixels by day (2 less by night, where its glow makes up the rest); style.css reads it as --pin
+const PIN_GAP = PIN + 2 * 2 + 1; // pixels between neighbors on the ring: a dot, its 2 px edge on each side, and one more
 
 /** Pixel offsets, by id, for pins that share a spot; a pin alone gets none. */
 export function spreadPins(items) {
@@ -101,6 +102,13 @@ export function spreadPins(items) {
     });
   }
   return offsets;
+}
+
+/** How far to move the map so a card's box fits in `room` (both {left, top, right, bottom}); [0, 0] when it fits.
+ *  A card bigger than the room keeps its top-left edge in view, where its title is. */
+export function fitShift(box, room) {
+  const along = (lo, hi, min, max) => (lo < min ? lo - min : hi > max ? hi - max : 0);
+  return [along(box.left, box.right, room.left, room.right), along(box.top, box.bottom, room.top, room.bottom)];
 }
 
 /** A card's offset for each side it can open on, `gap` pixels off its pin, when the pin is moved by [dx, dy]. */
@@ -128,7 +136,7 @@ export const NOT_SENT = "That didn't go through. Please try again later.";
 /** The card shown when a pin is tapped. Every value from the data is escaped. */
 export function cardHTML(listing, taxonomy, today = todayNY()) {
   const kinds = listing.filters.map((k) => filterInfo(taxonomy, listing.tab, k)).filter(Boolean);
-  const kind = `<div class="k" style="--kc:${esc(kinds[0]?.day_color ?? "#888")}">${kinds.map((f) => esc(f.label)).join(" · ")}</div>`;
+  const kind = `<div class="k" style="--kc:${esc(readableOn(kinds[0]?.day_color ?? "#888888", CARD_PAPER))}">${kinds.map((f) => esc(f.label)).join(" · ")}</div>`;
   const place = listing.precision === "neighborhood" ? `${listing.neighborhood} (neighborhood only)` : listing.neighborhood || listing.where;
   const href = safeLink(listing.link);
   const parts = [`<div class="card">`, kind, `<h3>${esc(listing.title)}</h3>`];
@@ -170,4 +178,63 @@ export function firsts(kept, today) {
   const last = isDay(kept) ? kept : null;
   const first = last === today ? null : last?.slice(0, 7) === today.slice(0, 7) ? "day" : "month";
   return { first, seen: today };
+}
+
+// --- readability (Jaan's notes, 2026-12-09)
+const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+const CARD_INK = [23, 21, 15]; // #17150f, a card's text
+const CARD_PAPER = "#efebe1"; // style.css's --paper: the night card, the darker of the two backgrounds a card has
+
+/** `color` mixed toward a card's ink, 5% at a time, until it has `min` contrast on `background` (WCAG AA for text),
+ *  so a label keeps its filter's hue and stays readable. A color that already reads comes back as it is. */
+export function readableOn(color, background, min = 4.5) {
+  const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  for (let step = 0; step <= 20; step++) {
+    const hex = `#${rgb.map((c, i) => Math.round(c + ((CARD_INK[i] - c) * step) / 20).toString(16).padStart(2, "0")).join("")}`;
+    if (contrast(hex, background) >= min) return step === 0 ? color : hex;
+  }
+  return "#17150f";
+}
+
+/** The basemap's layers with each label's text-size times `k`. Only sizes change: zoom stops, the thresholds in a
+ *  `case`, and text drawn on an icon (a road shield's number) keep theirs; a name set beside its dot (a town) grows.
+ *  Returns new layers; the basemap's are untouched. */
+export function largerLabels(layers, k) {
+  const scale = (v) => {
+    if (typeof v === "number") return Math.round(v * k * 10) / 10;
+    if (!Array.isArray(v)) return v;
+    const [op, ...args] = v;
+    if (op === "interpolate") return [op, args[0], args[1], ...args.slice(2).map((x, i) => (i % 2 ? scale(x) : x))];
+    if (op === "case") return [op, ...args.map((x, i) => (i % 2 || i === args.length - 1 ? scale(x) : x))];
+    return v; // an expression this doesn't know keeps its size
+  };
+  return layers.map((layer) => {
+    const size = layer.layout?.["text-size"];
+    if (size === undefined) return layer;
+    const beside = ["text-offset", "text-radial-offset", "text-variable-anchor"].some((key) => key in layer.layout);
+    if (layer.layout["icon-image"] && !beside) return layer;
+    return { ...layer, layout: { ...layer.layout, "text-size": scale(size) } };
+  });
+}
+
+/** The area the map opens on (Ava, 2026-12-10: "starts a little more zoomed in", on "the area with icons"): the box
+ *  around the pins shown first, [[west, south], [east, north]], or `fallback` when there are none. A pin `reach`
+ *  times farther from the pins' middle than they typically are, and over about 3 km out, is left out of the box, so
+ *  one Staten Island drop-off doesn't zoom the whole map back out. It is still on the map, a drag away. */
+export function startBounds(points, fallback, reach = 3) {
+  if (!points.length) return fallback;
+  const median = (xs) => {
+    const a = [...xs].sort((x, y) => x - y), m = a.length >> 1;
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  };
+  const [mx, my] = [median(points.map((p) => p[0])), median(points.map((p) => p[1]))];
+  const k = Math.cos((my * Math.PI) / 180); // a degree of longitude is this share of a degree of latitude, here
+  const away = ([x, y]) => Math.hypot((x - mx) * k, y - my);
+  const limit = Math.max(reach * median(points.map(away)), 0.03); // 0.03 degrees of latitude is about 3 km
+  const kept = points.filter((p) => away(p) <= limit);
+  const xs = kept.map((p) => p[0]), ys = kept.map((p) => p[1]);
+  return [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]];
 }

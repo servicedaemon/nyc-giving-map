@@ -166,12 +166,12 @@ who = "Sign up on the pantry's form."
 link = "https://www.astoriafoodpantry.com/volunteer-schedule.html"
 checked = "2026-12-08"
 
-# Holy Apostles Soup Kitchen: read from its volunteer page, 2026-12-08 (no age rule stated).
+# Holy Apostles Soup Kitchen: read from its volunteer page, 2026-12-08 (no age rule stated). These are the volunteer shift's hours; the meal itself is served 10:30 to 12:30.
 
 [[shift]]
 id = "holy-apostles-soup-kitchen"
 group = "Holy Apostles Soup Kitchen"
-title = "Soup kitchen meal service"
+title = "Soup kitchen volunteer shift"
 filters = ["feed_people"]
 days = ["mon", "tue", "wed", "thu", "fri"]
 start = "09:00"

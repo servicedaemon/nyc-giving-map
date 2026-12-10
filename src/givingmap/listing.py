@@ -5,6 +5,7 @@ at the boundary. Place: where it goes on the map. Listing: what the page shows.
 """
 
 import hashlib
+import re
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from typing import Literal, get_args
@@ -41,6 +42,28 @@ def _text(value) -> str | None:
         return None
     value = str(value).strip()
     return value or None
+
+
+# A model told to leave unstated facts blank still sometimes writes the gap down ("sign-up not stated"), and the
+# card would show that note to visitors (seen live 2026-12-10). The note's clause goes; the facts beside it stay.
+# "Not provided" and "not available" stay off the list: "tools not provided" is a fact a listing states.
+_NOTE = re.compile(r"\b(?:not|none)\s+(?:\w+\s+)?(?:stated|specified|mentioned|listed|indicated|disclosed|noted|known|clear)\b"
+                   r"|\bno\s+(?:[\w-]+\s+)?(?:info|information|details|mention)\b"
+                   r"|\bunspecified\b|\bunknown\b|\bunclear\b|^(?:n/?a|none)\W*$", re.IGNORECASE)
+_ASIDE = re.compile(r"\s*\([^()]*\)")
+_CLAUSE_END = re.compile(r"(?<=[;.,])\s+")
+
+
+def _stated(value) -> str | None:
+    """A visitor-facing line with any note about what the listing left out taken away; None if nothing else is left."""
+    text = _text(value)
+    if text is None:
+        return None
+    text = _ASIDE.sub(lambda aside: "" if _NOTE.search(aside.group()) else aside.group(), text)
+    kept = " ".join(clause for clause in _CLAUSE_END.split(text) if not _NOTE.search(clause)).strip()
+    if kept.endswith((";", ",")):
+        kept = kept[:-1] + "."
+    return kept or None
 
 
 def real_end(start: datetime | None, end: datetime | None) -> datetime | None:
@@ -153,14 +176,14 @@ class Decision:
             in_nyc=bool(d.get("in_nyc")),
             runs_food_program=bool(d.get("runs_food_program")),
             filters=filters,
-            title=_text(d.get("title")) or "",
-            group=_text(d.get("group")),
+            title=_stated(d.get("title")) or "",  # empty: run.py shows the source's own title
+            group=_stated(d.get("group")),
             start=start,
             end=end,
-            address=_text(d.get("address")),
-            neighborhood=_text(d.get("neighborhood")),
-            what_helps=_text(d.get("what_helps")),
-            who_can_come=_text(d.get("who_can_come")),
+            address=_stated(d.get("address")),
+            neighborhood=_stated(d.get("neighborhood")),
+            what_helps=_stated(d.get("what_helps")),
+            who_can_come=_stated(d.get("who_can_come")),
             evidence=Evidence(_text(ev.get("kind")) or "", _text(ev.get("date")), _text(ev.get("place"))),
             confidence=confidence,
         )

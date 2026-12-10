@@ -27,6 +27,11 @@ visitor's report hides a listing at once, until a person looks at it.
 It needs [uv](https://docs.astral.sh/uv/) for the Python side and Node 24 for
 the page's tests and the local site.
 
+A fresh clone won't show a map yet. The map tiles, the listings the page reads
+(`site/data/listings.json`) and Loitering NYC's event file are not in the
+repository, and sorting the listings needs an Anthropic API key. The tests run
+without any of them.
+
 ```bash
 uv run python -m givingmap daily             # the morning's job: build, publish to the site, write out/health.md
 uv run python -m givingmap run --budget 10   # read, sort, place and write the data files (no publish)
@@ -51,6 +56,6 @@ cuts them from the newest [Protomaps](https://protomaps.com/) build.
 
 The code is under the MIT License (see `LICENSE`). The libraries and fonts it
 bundles keep their own licenses: MapLibre GL JS, PMTiles, Protomaps basemaps
-and Noto Sans in `site/vendor/licenses/`, Cormorant and Poiret One in
-`site/fonts/`. Map data © OpenStreetMap contributors. Addresses are placed
-with NYC Planning Labs' [GeoSearch](https://geosearch.planninglabs.nyc/).
+and Noto Sans in `site/vendor/licenses/`, Rubik in `site/fonts/`. Map
+data © OpenStreetMap contributors. Addresses are placed with NYC Planning
+Labs' [GeoSearch](https://geosearch.planninglabs.nyc/).

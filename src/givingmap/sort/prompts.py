@@ -82,6 +82,7 @@ Then fill in the facts, using only what the listing says:
 - who_can_come: who may take part and how (sign-up, walk-in, ages), in at most 15 words.
 - evidence: short exact quotes from the listing that support the kind, the date and the place.
 Leave a field null when the listing does not say it. Never guess or invent.
+Visitors read these fields on the map, so write only what the listing says: never note that something is missing or not stated. Leave that part out, or the whole field null.
 runs_food_program: true if the organizing group runs a food pantry, soup kitchen, community kitchen, community fridge or meal program, whatever the kind.
 confidence: how sure you are about the kind."""
 
