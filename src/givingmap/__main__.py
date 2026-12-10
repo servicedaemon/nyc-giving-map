@@ -44,8 +44,10 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "run":
-        from . import entries, inbox, loitering
+        from . import entries, inbox, loitering, nycfun
+        from .entries import ROBOTS_AGENT
         from .publish import http_client
+        from .robots import RobotsCache
         from .run import run
         from .sort.client import AnthropicClient, load_key
 
@@ -56,6 +58,7 @@ def main(argv=None) -> int:
         with http_client() as http:
             if not args.offline:
                 loitering.fetch_neighborhoods(data, http)
+                nycfun.fetch(data, http, RobotsCache(http, ROBOTS_AGENT))
             summary = run(data_dir=data, site_dir=ROOT / "site", registry_dir=ROOT / "registry", client=client,
                           http=http, now=datetime.now(NY), budget=args.budget, window=args.window,
                           max_new=args.max_new, offline=args.offline,
@@ -81,8 +84,10 @@ def main(argv=None) -> int:
 
         import httpx
 
-        from . import loitering
+        from . import loitering, nycfun
         from .daily import daily
+        from .entries import ROBOTS_AGENT
+        from .robots import RobotsCache
         from .mapsite import site_from_env
         from .publish import http_client
         from .sort.client import AnthropicClient, load_key
@@ -99,6 +104,10 @@ def main(argv=None) -> int:
                     loitering.fetch_neighborhoods(ROOT / "data", http)
                 except (httpx.HTTPError, ValueError) as error:
                     print(f"Loitering's neighborhoods file wasn't fetched ({error}); using the last one.", file=sys.stderr)
+                try:
+                    nycfun.fetch(ROOT / "data", http, RobotsCache(http, ROBOTS_AGENT))
+                except (httpx.HTTPError, ValueError) as error:
+                    print(f"NYC Fun Events' file wasn't fetched ({error}); using the last one.", file=sys.stderr)
             site = site_from_env(ROOT / ".env", http)
             result = daily(root=ROOT, site=site, client=AnthropicClient(load_key(ROOT / ".env")), http=http,
                            now=datetime.now(NY))

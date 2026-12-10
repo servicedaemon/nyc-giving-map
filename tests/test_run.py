@@ -261,3 +261,41 @@ def test_groups_are_hidden_only_for_a_dead_link(tmp_path):
         (data / "group-checks.json").write_text(json.dumps({"groups": [{"id": "a-fridge", "link_state": state}]}))
         run(**kw)
         assert len(json.loads((site / "data" / "listings.json").read_text())["groups"]) == shown
+
+
+def test_nyc_fun_events_adds_what_loitering_lacks_and_is_credited(tmp_path):
+    from givingmap import nycfun
+
+    data, site, registry = setup(tmp_path)
+    DECISIONS["https://b.org/toys"] = ("drive", ["toys"], "Bring a new toy", "2026-12-10", "281 E 7th St", "281 E 7th St, New York")
+    events = [
+        {"name": "Toy drive at the library", "date": "2026-12-10T15:00:00+00:00", "url": "https://b.org/toys",
+         "venue": "Library", "address": "281 E 7th St, New York", "category": "community",
+         "description": "Bring a new toy to donate."},
+        # Loitering has this one already: it is read once, from Loitering.
+        {"name": "Winter coat drive", "date": "2026-12-10T14:00:00+00:00", "url": "https://a.org/coats",
+         "venue": "Lobby", "category": "community", "description": "Bring new coats."},
+    ]
+    (data / nycfun.FILE).write_text(json.dumps({"venues": [{"venue": "x", "events": events}]}))
+    client = FakeClient()
+    try:
+        run(data_dir=data, site_dir=site, registry_dir=registry, client=client,
+            http=httpx.Client(transport=httpx.MockTransport(handler)), now=NOW)
+    finally:
+        del DECISIONS["https://b.org/toys"]
+    out = json.loads((site / "data" / "listings.json").read_text())
+    assert out["credit"] == "Some event data from Loitering NYC and NYC Fun Events"
+    assert "Toys" in [l["title"] for l in out["listings"]]
+    assert client.calls == (4 + 1) + (3 + 1)  # Haiku reads the toy drive too, Sonnet keeps it; the coats once
+
+
+def test_an_unreadable_nyc_fun_events_file_is_noted_and_the_map_still_built(tmp_path):
+    from givingmap import nycfun
+
+    data, site, registry = setup(tmp_path)
+    (data / nycfun.FILE).write_text("{not json")
+    summary = run(data_dir=data, site_dir=site, registry_dir=registry, client=FakeClient(),
+                  http=httpx.Client(transport=httpx.MockTransport(handler)), now=NOW)
+    out = json.loads((site / "data" / "listings.json").read_text())
+    assert len(out["listings"]) == 4 and out["credit"] == "Some event data from Loitering NYC"
+    assert summary.errors == 1

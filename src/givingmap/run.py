@@ -11,6 +11,7 @@ from pathlib import Path
 import httpx
 
 from .listing import Decision, Listing, Occurrence, RawListing, listing_json, start_and_end
+from . import nycfun
 from .loitering import read_new
 from .merge import merge
 from .place import geocode, geosearch, load_neighborhoods, place_for
@@ -22,6 +23,7 @@ from .sort.sorter import DecisionCache, OverBudget, Spend, decide, screen_answer
 from .taxonomy import taxonomy_json
 
 CREDIT = "Some event data from Loitering NYC"
+CREDIT_WITH_NYCFUN = "Some event data from Loitering NYC and NYC Fun Events"
 GIVING_KINDS = {"volunteer", "fundraiser", "drive"}
 WEEK = 7
 
@@ -124,6 +126,13 @@ def run(*, data_dir: Path, site_dir: Path, registry_dir: Path, client: ModelClie
     spend, errors = Spend(), []
     state = load_json(data_dir / "state.json", {"rejected": [], "kept": []})
     raws = read_new(data_dir / "events.parquet", set(state["rejected"]), window, now=now)
+    fun_file, credit = data_dir / nycfun.FILE, CREDIT  # fetched by the morning job
+    if fun_file.exists():
+        try:  # Loitering has the say on a link both list
+            raws += nycfun.read_new(fun_file, {*state["rejected"], *(r.url for r in raws)}, window, now=now)
+            credit = CREDIT_WITH_NYCFUN
+        except (OSError, ValueError, KeyError, TypeError) as error:  # the map is built without it, and the note says so
+            errors.append((nycfun.FEED, f"read: {type(error).__name__}: {error}"[:300]))
     cache = DecisionCache(data_dir / "decisions.jsonl")
     decisions = _sort(raws, client, cache, state, offline=offline, budget=budget, max_new=max_new,
                       spend=spend, errors=errors, summary=summary)
@@ -194,7 +203,7 @@ def run(*, data_dir: Path, site_dir: Path, registry_dir: Path, client: ModelClie
     site_data = site_dir / "data"
     save_json(site_data / "listings.json", {
         "built": now.isoformat(timespec="minutes"),
-        "credit": CREDIT,
+        "credit": credit,
         "listings": [listing_json(l) for l in listings],
         "groups": [_group_json(g, checks.get(g.id)) for g in groups if (checks.get(g.id) or {}).get("link_state") != "dead"],
     })

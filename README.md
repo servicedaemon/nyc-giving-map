@@ -8,6 +8,9 @@ See it at [artofservice.nyc/giving-map](https://artofservice.nyc/giving-map/).
 
 - Event calendars crawled by [Loitering NYC](https://loiteringnyc.jaan.io/map),
   by Jaan Altosaar, used with his permission. His data is not in this repository.
+- [NYC Fun Events](https://nycfunevents.com/)' public event file, whose terms
+  welcome reuse with a link back to each event. Only events whose words suggest a
+  way to give are read. Its file is not in this repository either.
 - Newsletters from local groups, sent to the map's inbox. Only the senders in
   `registry/newsletters.toml` are read.
 - Entries people send in through the map.
