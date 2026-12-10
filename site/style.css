@@ -160,6 +160,9 @@ html:has(.about),html:has(.about) body{height:auto;overflow:auto}
 .about{max-width:620px;margin:0 auto;padding:48px 24px 64px;color:var(--paper);background:var(--ink);font:400 16px/1.6 var(--font)}
 .about h1{margin:0 0 22px;font:500 28px/1.2 var(--font)}
 .about p{margin:0 0 14px}
+.about h2{margin:34px 0 8px;font:500 19px/1.3 var(--font)}  /* each question: a size and weight step above the answer, no rule or box */
 .about a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(239,235,225,.35)}
 .about a:hover{border-bottom-color:var(--paper)}
+.about .whole{white-space:nowrap}  /* something to type, kept on one line */
+.about .credits{margin-top:26px;font-size:15px;color:var(--soft)}  /* the closing credit, quieter than the answers */
 .about .back{display:inline-block;margin-top:18px;font-size:15px;color:var(--soft)}
