@@ -1,4 +1,5 @@
-"""Hand-curated standing shifts (registry/standing.toml) and donation groups (registry/groups.toml).
+"""Hand-curated standing shifts (registry/standing.toml), donation groups (registry/groups.toml) and dated events
+(registry/events.toml): an event a group asked the map to share, when no page the map may read lists it.
 
 Every entry is checked from the group's own page; `checked` is the date it was.
 Entries are validated when loaded: a typo stops the run with the entry's id.
@@ -10,7 +11,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 from .listing import NY, Listing, Occurrence, Place
-from .taxonomy import filter_keys
+from .taxonomy import FILTERS, filter_keys
 
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 DAY_NAMES = dict(zip(DAYS, ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")))
@@ -54,6 +55,25 @@ class Group:
     # Set by hand ("neighborhood_group = true") for a mutual-aid group known not to be a charity;
     # a missing EIN says nothing either way.
     neighborhood_group: bool = False
+
+
+@dataclass(frozen=True)
+class DatedEvent:
+    id: str
+    group: str
+    title: str
+    tab: str
+    filters: tuple[str, ...]
+    start: datetime
+    end: datetime
+    where: str
+    lat: float
+    lon: float
+    link: str
+    checked: date
+    what_helps: str | None = None
+    who: str | None = None
+    neighborhood: str | None = None
 
 
 def _entries(path: Path, table: str) -> list[dict]:
@@ -116,6 +136,37 @@ def load_groups(path: Path) -> list[Group]:
             neighborhood_group=e.get("neighborhood_group") is True,
         ))
     return groups
+
+
+def load_events(path: Path) -> list[DatedEvent]:
+    """One-day events, each checked by hand from the group's own announcement. No file means none."""
+    if not path.exists():
+        return []
+    events = []
+    for e in _entries(path, "event"):
+        _required(e, "id", "group", "title", "tab", "date", "where", "lat", "lon", "link", "checked")
+        if e["tab"] not in FILTERS:
+            raise ValueError(f"{e['id']}: unknown tab {e['tab']!r}")
+        day = _date(e, "date")
+        start, end = (datetime.combine(day, _time(e, key), NY) for key in ("start", "end"))
+        if end <= start:
+            raise ValueError(f"{e['id']}: ends before it starts")
+        events.append(DatedEvent(
+            id=e["id"], group=e["group"], title=e["title"], tab=e["tab"], filters=_filters(e, e["tab"]),
+            start=start, end=end, where=e["where"], lat=float(e["lat"]), lon=float(e["lon"]), link=e["link"],
+            checked=_date(e, "checked"), what_helps=e.get("what_helps"), who=e.get("who"),
+            neighborhood=e.get("neighborhood"),
+        ))
+    return events
+
+
+def event_listing(event: DatedEvent) -> Listing:
+    return Listing(
+        id=f"event-{event.id}", tab=event.tab, filters=event.filters, title=event.title, group=event.group,
+        place=Place(event.lat, event.lon, "address", event.neighborhood),
+        occurrences=(Occurrence(event.start, event.end),), what_helps=event.what_helps, who=event.who,
+        link=event.link, source="registry", last_seen=event.checked, where=event.where,
+    )
 
 
 def stale(entries: list[StandingShift | Group], today: date) -> list[StandingShift | Group]:

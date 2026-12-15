@@ -1,0 +1,27 @@
+# One-day events a group asked the map to share, when no page the map may read lists them.
+# Checked by hand from the group's own announcement. Field names are fixed (see src/givingmap/registry.py).
+# Anything the announcement doesn't state stays out. An event leaves the map once it ends; delete it after.
+# lat/lon: from the place's own public record, noted with each entry.
+
+# Spread Love Brooklyn asked the map to share its toy drive, 2026-12-15. Read from its flyer and its Instagram
+# post (instagram.com/p/DgTHnu8SSVt), which say: an unwrapped, new toy or book for ages 3-14, Brooklyn Borough Hall
+# Greenmarket, Saturday, December 19, 9 AM to 12 PM. The post's caption calls it the Annual Community Toy Drive.
+# Place: NYC Open Data's farmers markets list (DOHMH, 2025) puts the market at Montague & Court Sts,
+# 40.693722, -73.990455; NYC GeoSearch names the neighborhood at Borough Hall as Downtown Brooklyn.
+
+[[event]]
+id = "spread-love-brooklyn-toy-drive-2026"
+group = "Spread Love Brooklyn"
+title = "Annual Community Toy Drive"
+tab = "donate"
+filters = ["toys"]
+date = "2026-12-19"
+start = "09:00"
+end = "12:00"
+where = "Brooklyn Borough Hall Greenmarket, Montague and Court Sts, Brooklyn"
+neighborhood = "Downtown Brooklyn"
+lat = 40.693722
+lon = -73.990455
+what_helps = "Bring an unwrapped, new toy or book for a child ages 3 to 14."
+link = "https://www.instagram.com/p/DgTHnu8SSVt/"
+checked = "2026-12-15"

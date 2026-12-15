@@ -16,7 +16,7 @@ from .loitering import read_new
 from .merge import merge
 from .place import geocode, geosearch, load_neighborhoods, place_for
 from .publish import gate, link_problem, link_state
-from .registry import expand, load_groups, load_standing, stale
+from .registry import event_listing, expand, load_events, load_groups, load_standing, stale
 from .venues import load_venues
 from .sort.client import ModelClient
 from .sort.sorter import DecisionCache, OverBudget, Spend, decide, screen_answers
@@ -196,9 +196,12 @@ def run(*, data_dir: Path, site_dir: Path, registry_dir: Path, client: ModelClie
     # Standing shifts and groups, from the curated registry.
     shifts = load_standing(registry_dir / "standing.toml")
     standing = [l for l in (expand(s, now.date(), window) for s in shifts) if l.occurrences]
+    # Dated events from the registry: shown until they end, and like standing shifts never link-checked.
+    events = [event_listing(e) for e in load_events(registry_dir / "events.toml")
+              if e.end > now and e.start < now + timedelta(days=window)]
     groups = load_groups(registry_dir / "groups.toml")
     checks = {c["id"]: c for c in load_json(data_dir / "group-checks.json", {}).get("groups", [])}
-    listings = merge(dated + standing)
+    listings = merge(dated + standing + events)
 
     site_data = site_dir / "data"
     save_json(site_data / "listings.json", {

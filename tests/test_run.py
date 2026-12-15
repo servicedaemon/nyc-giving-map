@@ -299,3 +299,27 @@ def test_an_unreadable_nyc_fun_events_file_is_noted_and_the_map_still_built(tmp_
     out = json.loads((site / "data" / "listings.json").read_text())
     assert len(out["listings"]) == 4 and out["credit"] == "Some event data from Loitering NYC"
     assert summary.errors == 1
+
+
+def test_a_dated_event_from_the_registry_is_on_the_map_until_it_ends_and_its_link_is_never_fetched(tmp_path):
+    data, site, registry = setup(tmp_path)
+    (registry / "events.toml").write_text(
+        '[[event]]\nid = "toys"\ngroup = "A group"\ntitle = "Toy drive"\ntab = "donate"\nfilters = ["toys"]\n'
+        'date = "2026-12-12"\nstart = "09:00"\nend = "12:00"\nwhere = "A market, Brooklyn"\nlat = 40.69\nlon = -73.99\n'
+        'link = "https://events.example/toys"\nchecked = "2026-12-08"\n')
+    hosts = []
+
+    def recording(request):
+        hosts.append(request.url.host)
+        return handler(request)
+
+    kw = dict(data_dir=data, site_dir=site, registry_dir=registry, client=FakeClient(),
+              http=httpx.Client(transport=httpx.MockTransport(recording)))
+    run(**kw, now=NOW)
+    listings = json.loads((site / "data" / "listings.json").read_text())["listings"]
+    [toys] = [l for l in listings if l["link"] == "https://events.example/toys"]
+    assert toys["tab"] == "donate" and toys["occurrences"] == [{"start": "2026-12-12T09:00", "end": "2026-12-12T12:00"}]
+    assert "events.example" not in hosts  # like a standing shift, a hand-checked event is never link-checked
+    run(**kw, now=datetime(2026, 12, 12, 12, 30, tzinfo=NY))
+    links = [l["link"] for l in json.loads((site / "data" / "listings.json").read_text())["listings"]]
+    assert "https://events.example/toys" not in links

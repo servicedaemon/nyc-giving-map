@@ -1,8 +1,9 @@
-from datetime import date, time
+from datetime import date, datetime, time
 
 import pytest
 
-from givingmap.registry import expand, load_groups, load_standing, stale
+from givingmap.listing import NY
+from givingmap.registry import event_listing, expand, load_events, load_groups, load_standing, stale
 
 SHIFT = '''
 [[shift]]
@@ -33,6 +34,25 @@ hours = "Open all day"
 takes = "Fresh food, sealed and labeled."
 link = "https://fridge.example.org"
 checked = "2026-10-01"
+'''
+
+EVENT = '''
+[[event]]
+id = "a-toy-drive"
+group = "A neighborhood group"
+title = "Annual toy drive"
+tab = "donate"
+filters = ["toys"]
+date = "2026-12-19"
+start = "09:00"
+end = "12:00"
+where = "A market, Montague and Court Sts, Brooklyn"
+neighborhood = "Downtown Brooklyn"
+lat = 40.693722
+lon = -73.990455
+what_helps = "Bring a new toy or book."
+link = "https://events.example/toy-drive"
+checked = "2026-12-15"
 '''
 
 
@@ -72,3 +92,30 @@ def test_a_group_is_a_neighborhood_group_only_when_the_curator_says_so(tmp_path)
     assert load_groups(write(tmp_path, GROUP))[0].neighborhood_group is False
     marked = GROUP.replace('checked = ', 'neighborhood_group = true\nchecked = ', 1)
     assert load_groups(write(tmp_path, marked))[0].neighborhood_group is True
+
+
+def test_a_dated_event_is_one_listing_at_its_own_time(tmp_path):
+    [event] = load_events(write(tmp_path, EVENT))
+    listing = event_listing(event)
+    assert listing.tab == "donate" and listing.filters == ("toys",) and listing.every is None
+    assert [(o.start, o.end) for o in listing.occurrences] == [
+        (datetime(2026, 12, 19, 9, 0, tzinfo=NY), datetime(2026, 12, 19, 12, 0, tzinfo=NY))]
+    assert listing.place.precision == "address" and listing.place.neighborhood == "Downtown Brooklyn"
+    assert listing.group == "A neighborhood group" and listing.link == "https://events.example/toy-drive"
+    assert listing.where == "A market, Montague and Court Sts, Brooklyn" and listing.who is None
+
+
+def test_an_event_filter_must_belong_to_its_tab(tmp_path):
+    with pytest.raises(ValueError, match="a-toy-drive"):
+        load_events(write(tmp_path, EVENT.replace('["toys"]', '["feed_people"]')))
+    with pytest.raises(ValueError, match="a-toy-drive"):
+        load_events(write(tmp_path, EVENT.replace('tab = "donate"', 'tab = "parties"')))
+
+
+def test_an_event_that_ends_before_it_starts_names_the_entry(tmp_path):
+    with pytest.raises(ValueError, match="a-toy-drive"):
+        load_events(write(tmp_path, EVENT.replace('end = "12:00"', 'end = "08:00"')))
+
+
+def test_no_events_file_means_no_events(tmp_path):
+    assert load_events(tmp_path / "events.toml") == []
