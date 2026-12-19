@@ -204,3 +204,195 @@ who = "Sign up ahead on their page."
 link = "https://xaviermission.org/program/clothingroom/"
 checked = "2026-12-08"
 
+
+# CHiPS asked the map to share its pantry distribution and set-up shifts, in an email from its volunteer team
+# (volunteer@chipsonline.org) to haecceitaself, 2026-12-19. The email gives each shift's day and volunteer hours.
+# Read with chipsonline.org/pantry (each stop's address and the days with no distribution), chipsonline.org/volunteer
+# (minimum age 16; apply, then an online orientation; what distribution and set-up volunteers do) and
+# chipsonline.org/our-future (set-up volunteers report to the Navy Yard warehouse; distribution volunteers meet at the stop).
+# skip: days chipsonline.org/pantry lists "No distribution" for that stop. The Dec 24 pantry at HQ moved to Dec 23 (events.toml).
+# Set-up runs weekly as the email says: the pantry page's days off name no set-up shifts. Whether set-up runs on
+# Dec 25 to Jan 2, when no stop distributes, is a question for CHiPS; add skips only if CHiPS says so.
+# Bi-weekly stops (Kensington Plaza, PS 15, Atlantic Terminal Houses) are dated, so they live in events.toml.
+
+[[shift]]
+id = "chips-gowanus-houses"
+group = "CHiPS"
+title = "Pantry distribution at Gowanus Houses"
+filters = ["feed_people"]
+days = ["tue"]
+start = "09:45"
+end = "11:30"
+skip = ["2026-12-29"]
+where = "Opposite 195 Bond St, at Warren St, Brooklyn"
+neighborhood = "Gowanus"
+lat = 40.683471
+lon = -73.986888
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-marcy-houses"
+group = "CHiPS"
+title = "Pantry distribution at Marcy Houses"
+filters = ["feed_people"]
+days = ["tue"]
+start = "13:15"
+end = "15:15"
+skip = ["2026-12-29"]
+where = "492 Marcy Ave, in front of Grand St. Settlement, Brooklyn"
+neighborhood = "Bedford-Stuyvesant"
+lat = 40.698155
+lon = -73.950281
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-ps-124"
+group = "CHiPS"
+title = "Pantry distribution at PS 124"
+filters = ["feed_people"]
+days = ["wed"]
+start = "13:00"
+end = "15:15"
+skip = ["2026-12-30"]
+where = "PS 124, 515 4th Ave (13th and 14th Sts), Brooklyn"
+neighborhood = "South Slope"
+lat = 40.6675
+lon = -73.990688
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-hq-pantry"
+group = "CHiPS"
+title = "Pantry distribution at CHiPS HQ"
+filters = ["feed_people"]
+days = ["thu", "sat"]
+start = "10:30"
+end = "13:15"
+skip = ["2026-12-24", "2026-12-26", "2026-12-31", "2027-01-02"]
+where = "200 4th Ave, Brooklyn, NY 11217"
+neighborhood = "Gowanus"
+lat = 40.678344
+lon = -73.982848
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-ingersoll"
+group = "CHiPS"
+title = "Pantry distribution at Ingersoll Community Center"
+filters = ["feed_people"]
+days = ["sat"]
+start = "12:00"
+end = "15:30"
+skip = ["2026-12-26", "2027-01-02"]
+where = "Ingersoll Community Center, 177 Myrtle Ave (at Prince St), Brooklyn"
+neighborhood = "Fort Greene"
+lat = 40.693788
+lon = -73.982026
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+# Set-up: CHiPS's email says "Building 88, Brooklyn Navy Yard". The Yard's own renumbering table (effective 2026-01-12)
+# makes historic Building 3 into Building 88, and leasing listings give Building 3 as 63 Flushing Ave. The pin is
+# NYC GeoSearch's point for 63 Flushing Ave, 40.698647, -73.975398: it marks the Yard's address, not the building's door.
+
+# One listing per day, titled by its day: two set-up listings at one spot that share a date and most title words
+# would be joined into one card showing one day's hours. Tuesday's two shifts share a title on purpose.
+
+[[shift]]
+id = "chips-setup-tuesday-early"
+group = "CHiPS"
+title = "Tuesday pantry set-up"
+filters = ["feed_people"]
+days = ["tue"]
+start = "08:00"
+end = "09:30"
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Tuesdays have two shifts, 8 to 9:30 AM and 11:30 AM to 1 PM."
+where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+neighborhood = "Brooklyn Navy Yard"
+lat = 40.698647
+lon = -73.975398
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-setup-tuesday-midday"
+group = "CHiPS"
+title = "Tuesday pantry set-up"
+filters = ["feed_people"]
+days = ["tue"]
+start = "11:30"
+end = "13:00"
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Tuesdays have two shifts, 8 to 9:30 AM and 11:30 AM to 1 PM."
+where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+neighborhood = "Brooklyn Navy Yard"
+lat = 40.698647
+lon = -73.975398
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-setup-wednesday"
+group = "CHiPS"
+title = "Wednesday pantry set-up"
+filters = ["feed_people"]
+days = ["wed"]
+start = "08:30"
+end = "11:00"
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting."
+where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+neighborhood = "Brooklyn Navy Yard"
+lat = 40.698647
+lon = -73.975398
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-setup-friday"
+group = "CHiPS"
+title = "Friday pantry set-up"
+filters = ["feed_people"]
+days = ["fri"]
+start = "08:00"
+end = "09:30"
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting."
+where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+neighborhood = "Brooklyn Navy Yard"
+lat = 40.698647
+lon = -73.975398
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[shift]]
+id = "chips-setup-saturday"
+group = "CHiPS"
+title = "Saturday pantry set-up"
+filters = ["feed_people"]
+days = ["sat"]
+start = "08:30"
+end = "11:30"
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting."
+where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+neighborhood = "Brooklyn Navy Yard"
+lat = 40.698647
+lon = -73.975398
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"

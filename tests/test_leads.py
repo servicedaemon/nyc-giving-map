@@ -46,7 +46,7 @@ def test_a_name_of_only_common_words_keeps_its_words():
 
 def test_names_already_on_a_list():
     groups, shifts = load_groups(REGISTRY / "groups.toml"), load_standing(REGISTRY / "standing.toml")
-    assert on_lists(one(["CHiPS"]), groups, shifts) == ["Donate list"]
+    assert on_lists(one(["CHiPS"]), groups, shifts) == ["Donate list", "Weekly shifts"]
     assert "Weekly shifts" in on_lists(one(["The Church of the Holy Apostles"]), groups, shifts)
     assert on_lists(one(["BALAA"]), groups, shifts) == []
 

@@ -1,27 +1,94 @@
-# One-day events a group asked the map to share, when no page the map may read lists them.
-# Checked by hand from the group's own announcement. Field names are fixed (see src/givingmap/registry.py).
-# Anything the announcement doesn't state stays out. An event leaves the map once it ends; delete it after.
+# Dated events a group asked the map to share, when no page the map may read lists them: one `date`, or `dates`
+# for one that repeats on days the group lists. Checked by hand from the group's own announcement. Field names are
+# fixed (see src/givingmap/registry.py). Anything the announcement doesn't state stays out.
+# A date leaves the map once it ends; delete an entry after its last date.
 # lat/lon: from the place's own public record, noted with each entry.
 
-# Spread Love Brooklyn asked the map to share its toy drive, 2026-12-15. Read from its flyer and its Instagram
-# post (instagram.com/p/DgTHnu8SSVt), which say: an unwrapped, new toy or book for ages 3-14, Brooklyn Borough Hall
-# Greenmarket, Saturday, December 19, 9 AM to 12 PM. The post's caption calls it the Annual Community Toy Drive.
-# Place: NYC Open Data's farmers markets list (DOHMH, 2025) puts the market at Montague & Court Sts,
-# 40.693722, -73.990455; NYC GeoSearch names the neighborhood at Borough Hall as Downtown Brooklyn.
+# CHiPS asked the map to share its pantry shifts, 2026-12-19 (the email and other pages are noted in standing.toml).
+# The email calls these stops bi-weekly with "dates on website": the dates and hours are chipsonline.org/pantry's,
+# where the hours are when each stop serves guests. The email gives no volunteer hours for them, so the card says so.
+# Places: each address from chipsonline.org/pantry, geocoded with NYC GeoSearch.
 
 [[event]]
-id = "spread-love-brooklyn-toy-drive-2026"
-group = "Spread Love Brooklyn"
-title = "Annual Community Toy Drive"
-tab = "donate"
-filters = ["toys"]
-date = "2026-12-19"
-start = "09:00"
-end = "12:00"
-where = "Brooklyn Borough Hall Greenmarket, Montague and Court Sts, Brooklyn"
-neighborhood = "Downtown Brooklyn"
-lat = 40.693722
-lon = -73.990455
-what_helps = "Bring an unwrapped, new toy or book for a child ages 3 to 14."
-link = "https://www.instagram.com/p/DgTHnu8SSVt/"
-checked = "2026-12-15"
+id = "chips-kensington-plaza"
+group = "CHiPS"
+title = "Pantry distribution at Kensington Plaza"
+tab = "volunteer"
+filters = ["feed_people"]
+dates = ["2027-01-08", "2027-01-22", "2027-02-05", "2027-02-19", "2027-03-05", "2027-03-19", "2027-04-02",
+         "2027-04-16", "2027-04-30", "2027-05-14", "2027-05-28", "2027-06-11", "2027-06-25", "2027-07-09",
+         "2027-07-23", "2027-08-06", "2027-08-20", "2027-09-03", "2027-09-17", "2027-10-01", "2027-10-15",
+         "2027-10-29", "2027-11-05", "2027-11-19", "2027-12-03", "2027-12-17"]
+start = "11:00"
+end = "12:30"
+where = "Kensington Plaza, 118 Beverly Rd (Church Ave and E 2nd St), Brooklyn"
+neighborhood = "Kensington"
+lat = 40.642638
+lon = -73.978649
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. The hours shown are when it serves guests."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[event]]
+id = "chips-ps-15"
+group = "CHiPS"
+title = "Pantry distribution at PS 15"
+tab = "volunteer"
+filters = ["feed_people"]
+dates = ["2027-01-15", "2027-01-29", "2027-02-12", "2027-02-26", "2027-03-12", "2027-03-26", "2027-04-09",
+         "2027-04-23", "2027-05-07", "2027-05-21", "2027-06-04", "2027-06-25", "2027-07-02", "2027-07-16",
+         "2027-07-30", "2027-08-13", "2027-08-27", "2027-09-24", "2027-10-08", "2027-10-22", "2027-11-05",
+         "2027-11-19", "2027-12-03", "2027-12-17"]
+start = "13:30"
+end = "15:00"
+where = "PS 15, 71 Sullivan St (Van Brunt and Richard Sts), Brooklyn. Enter on the Wolcott St side during construction."
+neighborhood = "Red Hook"
+lat = 40.676944
+lon = -74.011958
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. The hours shown are when it serves guests."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+[[event]]
+id = "chips-atlantic-terminal-houses"
+group = "CHiPS"
+title = "Pantry distribution at Atlantic Terminal Houses"
+tab = "volunteer"
+filters = ["feed_people"]
+dates = ["2026-12-19", "2027-01-30", "2027-02-20", "2027-02-27", "2027-03-13", "2027-03-27", "2027-04-10",
+         "2027-04-24", "2027-05-08", "2027-05-22", "2027-06-05", "2027-06-26", "2027-07-17", "2027-07-31",
+         "2027-08-14", "2027-08-28", "2027-09-11", "2027-09-25", "2027-10-09", "2027-10-23", "2027-11-06",
+         "2027-11-20", "2027-12-04", "2027-12-18"]
+start = "10:00"
+end = "11:30"
+where = "Atlantic Terminal Houses, 487 Carlton Ave (Atlantic Ave and Fulton St), Brooklyn"
+neighborhood = "Fort Greene"
+lat = 40.682824
+lon = -73.970293
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. The hours shown are when it serves guests."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"
+
+# The pantry page: "December 24 pantry moved to December 23". Hours as the HQ shift's in standing.toml. Its title and
+# place match that shift, so the map shows it as one more date on the HQ card, with that card's text.
+
+[[event]]
+id = "chips-hq-pantry-2026-12-23"
+group = "CHiPS"
+title = "Pantry distribution at CHiPS HQ"
+tab = "volunteer"
+filters = ["feed_people"]
+date = "2026-12-23"
+start = "10:30"
+end = "13:15"
+where = "200 4th Ave, Brooklyn, NY 11217"
+neighborhood = "Gowanus"
+lat = 40.678344
+lon = -73.982848
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables."
+who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
+link = "https://www.chipsonline.org/volunteer"
+checked = "2026-12-19"

@@ -94,9 +94,29 @@ def test_a_group_is_a_neighborhood_group_only_when_the_curator_says_so(tmp_path)
     assert load_groups(write(tmp_path, marked))[0].neighborhood_group is True
 
 
+def test_a_skipped_date_has_no_shift(tmp_path):
+    [shift] = load_standing(write(tmp_path, SHIFT.replace('checked = ', 'skip = ["2026-12-13"]\nchecked = ')))
+    listing = expand(shift, date(2026, 12, 8), 14)
+    assert [o.start.date() for o in listing.occurrences] == [date(2026, 12, 20)]
+
+
+def test_every_week_is_claimed_only_when_no_week_is_skipped(tmp_path):
+    [shift] = load_standing(write(tmp_path, SHIFT.replace('checked = ', 'skip = ["2026-12-13"]\nchecked = ')))
+    assert expand(shift, date(2026, 12, 8), 14).every is None  # the card shows the next date instead
+    assert expand(shift, date(2026, 12, 14), 14).every == "Every Sunday"
+
+
+def test_a_skip_date_off_the_shifts_days_names_the_entry(tmp_path):
+    with pytest.raises(ValueError, match="evloves-sunday"):
+        load_standing(write(tmp_path, SHIFT.replace('checked = ', 'skip = ["2026-12-14"]\nchecked = ')))
+
+
+DEC_15 = datetime(2026, 12, 15, 8, 0, tzinfo=NY)
+
+
 def test_a_dated_event_is_one_listing_at_its_own_time(tmp_path):
     [event] = load_events(write(tmp_path, EVENT))
-    listing = event_listing(event)
+    listing = event_listing(event, DEC_15, 28)
     assert listing.tab == "donate" and listing.filters == ("toys",) and listing.every is None
     assert [(o.start, o.end) for o in listing.occurrences] == [
         (datetime(2026, 12, 19, 9, 0, tzinfo=NY), datetime(2026, 12, 19, 12, 0, tzinfo=NY))]
@@ -119,3 +139,26 @@ def test_an_event_that_ends_before_it_starts_names_the_entry(tmp_path):
 
 def test_no_events_file_means_no_events(tmp_path):
     assert load_events(tmp_path / "events.toml") == []
+
+
+def test_an_event_on_several_dates_is_one_listing_with_the_dates_still_ahead(tmp_path):
+    several = EVENT.replace('date = "2026-12-19"', 'dates = ["2027-01-08", "2026-12-11", "2026-12-19", "2027-03-05"]')
+    [event] = load_events(write(tmp_path, several))
+    listing = event_listing(event, DEC_15, 28)
+    assert [o.start for o in listing.occurrences] == [
+        datetime(2026, 12, 19, 9, 0, tzinfo=NY), datetime(2027, 1, 8, 9, 0, tzinfo=NY)]
+    assert listing.occurrences[1].end == datetime(2027, 1, 8, 12, 0, tzinfo=NY)
+
+
+def test_an_event_ends_when_its_last_hour_does(tmp_path):
+    [event] = load_events(write(tmp_path, EVENT))
+    assert event_listing(event, datetime(2026, 12, 19, 11, 59, tzinfo=NY), 28).occurrences
+    assert event_listing(event, datetime(2026, 12, 19, 12, 0, tzinfo=NY), 28).occurrences == ()
+
+
+def test_an_event_needs_a_date_or_dates_but_not_both(tmp_path):
+    both = EVENT.replace('date = "2026-12-19"', 'date = "2026-12-19"\ndates = ["2026-12-26"]')
+    neither = EVENT.replace('date = "2026-12-19"', 'dates = []')
+    for text in (both, neither):
+        with pytest.raises(ValueError, match="a-toy-drive"):
+            load_events(write(tmp_path, text))

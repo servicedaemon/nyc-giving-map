@@ -197,8 +197,8 @@ def run(*, data_dir: Path, site_dir: Path, registry_dir: Path, client: ModelClie
     shifts = load_standing(registry_dir / "standing.toml")
     standing = [l for l in (expand(s, now.date(), window) for s in shifts) if l.occurrences]
     # Dated events from the registry: shown until they end, and like standing shifts never link-checked.
-    events = [event_listing(e) for e in load_events(registry_dir / "events.toml")
-              if e.end > now and e.start < now + timedelta(days=window)]
+    events = [l for l in (event_listing(e, now, window) for e in load_events(registry_dir / "events.toml"))
+              if l.occurrences]
     groups = load_groups(registry_dir / "groups.toml")
     checks = {c["id"]: c for c in load_json(data_dir / "group-checks.json", {}).get("groups", [])}
     listings = merge(dated + standing + events)

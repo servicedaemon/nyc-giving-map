@@ -36,6 +36,7 @@ class StandingShift:
     what_helps: str | None = None
     neighborhood: str | None = None
     every: str | None = None  # overrides the label made from days, e.g. "Every weekday"
+    skip: frozenset[date] = frozenset()  # days the group says the shift doesn't run, e.g. a holiday
 
 
 @dataclass(frozen=True)
@@ -64,8 +65,7 @@ class DatedEvent:
     title: str
     tab: str
     filters: tuple[str, ...]
-    start: datetime
-    end: datetime
+    occurrences: tuple[Occurrence, ...]  # one per date, in order
     where: str
     lat: float
     lon: float
@@ -89,9 +89,16 @@ def _filters(entry: dict, tab: str) -> tuple[str, ...]:
     return filters
 
 
-def _date(entry: dict, key: str) -> date:
-    value = entry[key]
+def _as_date(value: date | str) -> date:
     return value if isinstance(value, date) else date.fromisoformat(value)
+
+
+def _date(entry: dict, key: str) -> date:
+    return _as_date(entry[key])
+
+
+def _dates(entry: dict, key: str) -> list[date]:
+    return [_as_date(d) for d in entry.get(key) or ()]
 
 
 def _time(entry: dict, key: str) -> time:
@@ -115,11 +122,15 @@ def load_standing(path: Path) -> list[StandingShift]:
         bad = [d for d in days if d not in DAYS]
         if bad:
             raise ValueError(f"{e['id']}: unknown days {bad}")
+        skip = frozenset(_dates(e, "skip"))
+        off_days = sorted(d.isoformat() for d in skip if DAYS[d.weekday()] not in days)
+        if off_days:
+            raise ValueError(f"{e['id']}: skip dates {off_days} aren't on its days")
         shifts.append(StandingShift(
             id=e["id"], group=e["group"], title=e["title"], filters=_filters(e, "volunteer"), days=days,
             start=_time(e, "start"), end=_time(e, "end"), where=e["where"], lat=float(e["lat"]), lon=float(e["lon"]),
             who=e.get("who"), link=e["link"], checked=_date(e, "checked"),
-            what_helps=e.get("what_helps"), neighborhood=e.get("neighborhood"), every=e.get("every"),
+            what_helps=e.get("what_helps"), neighborhood=e.get("neighborhood"), every=e.get("every"), skip=skip,
         ))
     return shifts
 
@@ -139,32 +150,38 @@ def load_groups(path: Path) -> list[Group]:
 
 
 def load_events(path: Path) -> list[DatedEvent]:
-    """One-day events, each checked by hand from the group's own announcement. No file means none."""
+    """Dated events (one `date`, or `dates` for a listed repeat), each checked by hand from the group's own
+    announcement. No file means none."""
     if not path.exists():
         return []
     events = []
     for e in _entries(path, "event"):
-        _required(e, "id", "group", "title", "tab", "date", "where", "lat", "lon", "link", "checked")
+        _required(e, "id", "group", "title", "tab", "where", "lat", "lon", "link", "checked")
         if e["tab"] not in FILTERS:
             raise ValueError(f"{e['id']}: unknown tab {e['tab']!r}")
-        day = _date(e, "date")
-        start, end = (datetime.combine(day, _time(e, key), NY) for key in ("start", "end"))
+        if ("date" in e) == bool(e.get("dates")):
+            raise ValueError(f"{e['id']}: give either date or dates, not both or neither")
+        start, end = _time(e, "start"), _time(e, "end")
         if end <= start:
             raise ValueError(f"{e['id']}: ends before it starts")
+        days = sorted(set([_date(e, "date")] if "date" in e else _dates(e, "dates")))
+        occurrences = tuple(Occurrence(datetime.combine(d, start, NY), datetime.combine(d, end, NY)) for d in days)
         events.append(DatedEvent(
             id=e["id"], group=e["group"], title=e["title"], tab=e["tab"], filters=_filters(e, e["tab"]),
-            start=start, end=end, where=e["where"], lat=float(e["lat"]), lon=float(e["lon"]), link=e["link"],
+            occurrences=occurrences, where=e["where"], lat=float(e["lat"]), lon=float(e["lon"]), link=e["link"],
             checked=_date(e, "checked"), what_helps=e.get("what_helps"), who=e.get("who"),
             neighborhood=e.get("neighborhood"),
         ))
     return events
 
 
-def event_listing(event: DatedEvent) -> Listing:
+def event_listing(event: DatedEvent, now: datetime, days: int) -> Listing:
+    """One listing for the event, with its dates that haven't ended and start within `days` of now."""
+    ahead = tuple(o for o in event.occurrences if o.end > now and o.start < now + timedelta(days=days))
     return Listing(
         id=f"event-{event.id}", tab=event.tab, filters=event.filters, title=event.title, group=event.group,
         place=Place(event.lat, event.lon, "address", event.neighborhood),
-        occurrences=(Occurrence(event.start, event.end),), what_helps=event.what_helps, who=event.who,
+        occurrences=ahead, what_helps=event.what_helps, who=event.who,
         link=event.link, source="registry", last_seen=event.checked, where=event.where,
     )
 
@@ -182,15 +199,19 @@ def every(days: tuple[str, ...]) -> str:
 
 
 def expand(shift: StandingShift, start: date, days: int) -> Listing:
-    """One listing for the shift, with an occurrence on each matching day in the range."""
-    occurrences = []
+    """One listing for the shift, with an occurrence on each matching day in the range.
+    A skipped day in the range makes "Every ..." untrue, so then the card shows the next date instead."""
+    occurrences, skipped = [], False
     for offset in range(days):
         day = start + timedelta(days=offset)
         if DAYS[day.weekday()] in shift.days:
-            occurrences.append(Occurrence(datetime.combine(day, shift.start, NY), datetime.combine(day, shift.end, NY)))
+            if day in shift.skip:
+                skipped = True
+            else:
+                occurrences.append(Occurrence(datetime.combine(day, shift.start, NY), datetime.combine(day, shift.end, NY)))
     return Listing(
         id=f"standing-{shift.id}", tab="volunteer", filters=shift.filters, title=shift.title, group=shift.group,
         place=Place(shift.lat, shift.lon, "address", shift.neighborhood), occurrences=tuple(occurrences),
         what_helps=shift.what_helps, who=shift.who, link=shift.link, source="standing", last_seen=shift.checked,
-        where=shift.where, every=shift.every or every(shift.days),
+        where=shift.where, every=None if skipped else shift.every or every(shift.days),
     )
