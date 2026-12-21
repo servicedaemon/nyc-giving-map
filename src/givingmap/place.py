@@ -6,6 +6,7 @@ comes back as Sunset Play Center in Brooklyn). So a match is accepted only when
 the returned label says the same thing as the query.
 
 When the address is only a venue's name, the hand-kept venue list (registry/venues.toml) can place it.
+An address with a street is placed by that street, unless the list names that whole address.
 The source's own pin never does: Loitering pins every event of a calendar where the calendar's group
 is based, so it is shown to a person as a hint (suggest-venues), not used as the event's place.
 """
@@ -66,6 +67,8 @@ def _words(text: str) -> list[str]:
     words = re.findall(r"\d+(?:-\d+)?|[a-z]+", text.lower().replace("’", "'").replace("'", ""))
     # Ordinals: "3rd" is read as "3" then "rd"; drop the ending before "rd" can become "road".
     words = [w for i, w in enumerate(words) if not (w in {"st", "nd", "rd", "th"} and i and words[i - 1][-1:].isdigit())]
+    # A Queens number's second part is written padded or not: "58-2" is the city's "58-02".
+    words = [re.sub(r"^(\d+)-0+(?=\d)", r"\1-", w) for w in words]
     return [SUFFIXES.get(w, w) for w in words]
 
 
@@ -235,10 +238,12 @@ def venue_name(address: str | None) -> str | None:
 
 
 def listed_venue(address: str | None, venues: dict[str, str]) -> str | None:
-    """The hand-kept list's address for a venue-only address: matched whole first, so a generic room name
-    can be listed with its school ("Main Building Cafeteria and Annex Lobby, P.S. / I.S. 30 - ..."), then by name."""
+    """The hand-kept list's address for an address it lists whole, so a generic room name can be listed with its
+    school ("Main Building Cafeteria and Annex Lobby, P.S. / I.S. 30 - ...") and a street the city doesn't know
+    with its venue ("Trans-Pecos, 9-15 Wyckoff Ave, ..."); else for a venue-only address, by its name.
+    A venue's name alone never replaces a street the address gives."""
     name = venue_name(address)
-    return (venue_for(address, venues) or venue_for(name, venues)) if name else None
+    return venue_for(address, venues) or (venue_for(name, venues) if name else None)
 
 
 def in_city(lat: float, lon: float, look_up: Callable[[float, float], dict], cache: dict) -> dict | None:

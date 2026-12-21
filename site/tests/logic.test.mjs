@@ -86,6 +86,18 @@ test("pins at the very same spot sit apart on a ring, and a pin alone stays put"
   for (const [p, q] of [[a, b], [a, c], [b, c]]) assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) >= width);
 });
 
+test("pins a meter apart share one ring too, and a pin down the block stays put", () => {
+  // Rodeph Sholom's two programs and a WSCAH listing 0.7 m away, which covered each other at every zoom (2026-12-21).
+  const at = (id, lat, lon) => ({ id, lat, lon });
+  const offsets = spreadPins([at("a", 40.783906, -73.971502), at("b", 40.783906, -73.971502), at("c", 40.7839, -73.9715),
+    at("d", 40.7843, -73.9715)]); // d is 44 m north
+  assert.equal(offsets.has("d"), false);
+  const [a, b, c] = ["a", "b", "c"].map((id) => offsets.get(id));
+  assert.ok(a && b && c, "all three near pins are spread");
+  const width = PIN + 2 * 2;
+  for (const [p, q] of [[a, b], [a, c], [b, c]]) assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) >= width);
+});
+
 test("a card that runs off the map moves back inside, keeping its top-left edge when it can't all fit", () => {
   const room = { left: 15, top: 50, right: 360, bottom: 800 };
   assert.deepEqual(fitShift({ left: 20, top: 60, right: 300, bottom: 400 }, room), [0, 0]);

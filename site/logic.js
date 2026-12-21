@@ -81,19 +81,24 @@ export function whenLabel(listing, today) {
   return [wmd(start), time, more > 0 ? `and ${more} more date${more > 1 ? "s" : ""}` : null].filter(Boolean).join(" · ");
 }
 
-// Pins at the very same spot (one church's several programs) sit on a small ring around it, so each can be clicked.
+// Pins at the same spot (one church's several programs) sit on a small ring around it, so each can be clicked.
 export const PIN = 16; // a pin's dot, in pixels by day (2 less by night, where its glow makes up the rest); style.css reads it as --pin
 const PIN_GAP = PIN + 2 * 2 + 1; // pixels between neighbors on the ring: a dot, its 2 px edge on each side, and one more
+// Pins closer than this still cover each other at street zoom (a pin is 20 px, about 9 m at zoom 18), so they count
+// as one spot. Each pin joins the first spot within reach of that spot's first pin, so a row of them never chains.
+const SAME_SPOT_M = 10;
+const metersApart = (p, q) => Math.hypot((p.lat - q.lat) * 111320, (p.lon - q.lon) * 111320 * Math.cos((p.lat * Math.PI) / 180));
 
 /** Pixel offsets, by id, for pins that share a spot; a pin alone gets none. */
 export function spreadPins(items) {
-  const at = new Map();
+  const spots = [];
   for (const item of items) {
-    const key = `${item.lat},${item.lon}`;
-    at.set(key, [...(at.get(key) ?? []), item]);
+    const spot = spots.find((s) => metersApart(s[0], item) < SAME_SPOT_M);
+    if (spot) spot.push(item);
+    else spots.push([item]);
   }
   const offsets = new Map();
-  for (const same of at.values()) {
+  for (const same of spots) {
     if (same.length < 2) continue;
     const radius = PIN_GAP / (2 * Math.sin(Math.PI / same.length));
     same.forEach((item, i) => {

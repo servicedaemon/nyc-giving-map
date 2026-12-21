@@ -262,3 +262,22 @@ def test_geosearch_html_reply_is_an_http_error():
         geosearch("332 Myrtle Ave, Brooklyn", html)
     with _pytest.raises(_httpx.HTTPError):
         reverse(40.69, -73.97, html)
+
+
+def test_a_hyphenated_house_number_matches_however_its_second_part_is_padded():
+    # A Ridgewood Reservoir cleanup gave "58-2 Vermont Place"; the city spells it 58-02 (2026-12-21).
+    assert accept_match("58-2 Vermont Place, Queens, NY 11385", "58-02 VERMONT PLACE, Forest Park, NY, USA")
+    assert accept_match("58-02 Vermont Place, Queens", "58-02 VERMONT PLACE, Forest Park, NY, USA")
+    assert not accept_match("58-2 Vermont Place, Queens", "58-20 VERMONT PLACE, Forest Park, NY, USA")
+    assert not accept_match("58-2 Vermont Place, Queens", "2-58 VERMONT PLACE, Forest Park, NY, USA")
+
+
+def test_an_address_listed_whole_is_placed_by_the_list_even_when_it_gives_a_street():
+    # Ticket sites give Trans-Pecos as "9-15 Wyckoff Ave", a number the city doesn't have (it is 915).
+    given = "Trans-Pecos, 9-15 Wyckoff Ave, Ridgewood, Queens, NY 11385"
+    venues = {venue_key(given): "915 Wyckoff Ave, Queens, NY 11385", "trans pecos": "915 Wyckoff Ave, Queens, NY 11385"}
+    fetch = by_text(**{"915 Wyckoff Ave, Queens, NY 11385": [feature("915 WYCKOFF AVENUE, Ridgewood, NY, USA", -73.906218, 40.697066, "Ridgewood", "Queens")]})
+    p = place_for(decision(address=given), fetch=fetch, cache={}, neighborhoods=HOODS, venues=venues)
+    assert p and (p.lat, p.lon, p.precision) == (40.697066, -73.906218, "address")
+    # Listed by its name alone, a venue still never replaces a street the listing gives.
+    assert place_for(decision(address="Trans-Pecos, 12 Other Street, Queens"), fetch=fetch, cache={}, neighborhoods=HOODS, venues=venues) is None

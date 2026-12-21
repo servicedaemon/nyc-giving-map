@@ -60,3 +60,51 @@ name = "Avrililly's Creamery"
 also = ["Avrilililly's Creamery"]
 address = "1610 Amsterdam Avenue, New York, NY"
 source = "directory listings only (atly, MapQuest); confirmed by Ava, 2026-12-08"
+
+# The church's own calendar gives "St. Paul & St. Andrew, 263 W 86th St, New York, NY, 10024" on its events, and
+# Landmark West and Wikipedia agree; the WSCAH 86th Street Market page names only the church, so the market sat
+# on the Upper West Side's center until this entry.
+[[venue]]
+name = "St. Paul and St. Andrew United Methodist Church"
+address = "263 W 86th St, New York, NY 10024"
+source = "stpaulandstandrew.org event pages, Landmark West, Wikipedia; fix approved by Ava, 2026-12-21"
+
+# Added 2026-12-21 at Ava's word ("Yes, fix those too"), each from the source named. A name that is a whole
+# address matches only that address: the street it gives is one the city doesn't know, or a corner.
+
+[[venue]]
+# Ticket sites write 915 as "9-15", a number the city doesn't have.
+name = "Trans-Pecos, 9-15 Wyckoff Ave, Ridgewood, Queens, NY 11385"
+address = "915 Wyckoff Ave, Queens, NY 11385"
+source = "NYC Tourism, Vivid Seats, American Arenas; fix approved by Ava, 2026-12-21"
+
+[[venue]]
+# "68-117" is 68 Jay Street, suite 117.
+name = "The RAT NYC, 68-117 Jay Street, Brooklyn, 11201"
+address = "68 Jay Street, Brooklyn, NY 11201"
+source = "Vivid Seats (68 Jay St, Suite 117), TDF; fix approved by Ava, 2026-12-21"
+
+[[venue]]
+# Its sanctuary at 112 Second Avenue burned in 2020; the church is back at its 7th Street building, Social Hall downstairs.
+name = "Middle Collegiate Church"
+address = "50 E 7th St, New York, NY 10003"
+source = "middlechurch.org (\"We are back home: 50 E. 7th Street\"); fix approved by Ava, 2026-12-21"
+
+[[venue]]
+# Mid-block on 7th Street across from the park's south edge, where the listing says to meet.
+name = "Tompkins Square Park, 7th Street between Avenue A & B, New York, NY"
+also = ["Tompkins Square Park (7th Street, between Avenue A & B)"]
+address = "154 East 7th Street, New York, NY 10009"
+source = "the listing's own place; corners from OpenStreetMap, nearest city address from GeoSearch; fix approved by Ava, 2026-12-21"
+
+[[venue]]
+# The building on that corner (also 363 West 47th Street).
+name = "NE corner of W 47th Street and 9th Ave"
+address = "682 9th Avenue, New York, NY 10036"
+source = "the listing's own place; corner from OpenStreetMap, the city's address there from GeoSearch; fix approved by Ava, 2026-12-21"
+
+[[venue]]
+# The boardwalk where Stillwell Avenue meets it (the city also lists its Stillwell comfort station here).
+name = "Coney Island Beach, Stillwell Ave & Riegelmann Boardwalk"
+address = "1500 Riegelmann Boardwalk, Brooklyn, NY 11224"
+source = "the listing's own place; Stillwell's end from OpenStreetMap, the city's address there from GeoSearch; fix approved by Ava, 2026-12-21"
