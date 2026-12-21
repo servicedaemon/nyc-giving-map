@@ -135,9 +135,15 @@ const markers = items.map((item) => {
   el.style.setProperty("--cd", f.day_color);
   el.style.setProperty("--cn", f.night_color);
   el.setAttribute("aria-label", item.occurrences ? `${item.title}, ${whenLabel(item, today)}` : `${item.title}, ${item.hours ?? "year-round"}`);
-  const popup = new maplibregl.Popup({ offset: CARD_GAP, maxWidth: "290px", closeButton: false }).setHTML(cardHTML(item, taxonomy, today));
+  // MapLibre's own focus on open would scroll the map's frame to reach a link below its edge, so keepInView would
+  // measure a shifted card and MapLibre would then scroll the frame back. The card takes focus here instead, once
+  // it fits, without scrolling.
+  const popup = new maplibregl.Popup({ offset: CARD_GAP, maxWidth: "290px", closeButton: false, focusAfterOpen: false })
+    .setHTML(cardHTML(item, taxonomy, today));
   popup.on("open", () => {
-    keepInView(popup.getElement());
+    const card = popup.getElement();
+    keepInView(card);
+    card.querySelector("a[href], button:not([disabled])")?.focus({ preventScroll: true });
     count({ kind: "open", id: item.id, first: firstOf("gm-opened") });
   });
   const marker = new maplibregl.Marker({ element: el }).setLngLat([item.lon, item.lat]).setPopup(popup).addTo(map);
