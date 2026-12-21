@@ -47,13 +47,13 @@ def quote_in(quote: str, source: str) -> bool:
 
 
 def ends_at(raw: RawListing, decision: Decision) -> datetime | None:
-    """When the listing is over. A start at midnight with no end means no time was listed: it lasts the day."""
+    """When the listing is over. With no end, it lasts the day it starts on (a midnight start means no time was listed)."""
     start, end = start_and_end(raw, decision)
     if end is not None:
         return end
-    if start is not None and start.time() == time(0, 0):
-        return start + timedelta(days=1)
-    return start
+    if start is None:
+        return None
+    return datetime.combine(start.date() + timedelta(days=1), time(0, 0), tzinfo=start.tzinfo)
 
 
 def current_pairs(pair_jsons, now: datetime) -> list[tuple[RawListing, Decision]]:

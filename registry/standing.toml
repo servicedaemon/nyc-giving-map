@@ -211,8 +211,9 @@ checked = "2026-12-08"
 # (minimum age 16; apply, then an online orientation; what distribution and set-up volunteers do) and
 # chipsonline.org/our-future (set-up volunteers report to the Navy Yard warehouse; distribution volunteers meet at the stop).
 # skip: days chipsonline.org/pantry lists "No distribution" for that stop. The Dec 24 pantry at HQ moved to Dec 23 (events.toml).
-# Set-up runs weekly as the email says: the pantry page's days off name no set-up shifts. Whether set-up runs on
-# Dec 25 to Jan 2, when no stop distributes, is a question for CHiPS; add skips only if CHiPS says so.
+# Set-up runs weekly as the email says. CHiPS's reply of 2026-12-21: "There will be no shifts between Christmas and
+# New Year's at any of our locations, including at the warehouse", so set-up skips Dec 25 to Jan 1. It skips Sat Jan 2
+# too, as the stops do on the pantry page: the build session's call, asked of CHiPS in its reply.
 # Bi-weekly stops (Kensington Plaza, PS 15, Atlantic Terminal Houses) are dated, so they live in events.toml.
 
 [[shift]]
@@ -305,9 +306,10 @@ who = "16 and up. Fill out CHiPS's volunteer application and join an online orie
 link = "https://www.chipsonline.org/volunteer"
 checked = "2026-12-19"
 
-# Set-up: CHiPS's email says "Building 88, Brooklyn Navy Yard". The Yard's own renumbering table (effective 2026-01-12)
-# makes historic Building 3 into Building 88, and leasing listings give Building 3 as 63 Flushing Ave. The pin is
-# NYC GeoSearch's point for 63 Flushing Ave, 40.698647, -73.975398: it marks the Yard's address, not the building's door.
+# Set-up: Building 88, Brooklyn Navy Yard. CHiPS's reply of 2026-12-21: volunteers enter "through the turnstiles on
+# Flushing Ave directly in front of Building 88", between Adelphi St and Clermont Ave. The pin is midway between those
+# two corners, from OpenStreetMap via Nominatim: Adelphi St's north end 40.697939, -73.972812 and Clermont Ave's
+# 40.697947, -73.971813. (The card shows the neighborhood, not `where`, so the entrance is in what_helps too.)
 
 # One listing per day, titled by its day: two set-up listings at one spot that share a date and most title words
 # would be joined into one card showing one day's hours. Tuesday's two shifts share a title on purpose.
@@ -320,14 +322,15 @@ filters = ["feed_people"]
 days = ["tue"]
 start = "08:00"
 end = "09:30"
-what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Tuesdays have two shifts, 8 to 9:30 AM and 11:30 AM to 1 PM."
-where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+skip = ["2026-12-29"]
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Tuesdays have two shifts, 8 to 9:30 AM and 11:30 AM to 1 PM. Enter through the turnstiles on Flushing Ave in front of Building 88, between Adelphi St and Clermont Ave."
+where = "Building 88, Brooklyn Navy Yard. Enter at the turnstiles on Flushing Ave between Adelphi St and Clermont Ave."
 neighborhood = "Brooklyn Navy Yard"
-lat = 40.698647
-lon = -73.975398
+lat = 40.697943
+lon = -73.972313
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 [[shift]]
 id = "chips-setup-tuesday-midday"
@@ -337,14 +340,15 @@ filters = ["feed_people"]
 days = ["tue"]
 start = "11:30"
 end = "13:00"
-what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Tuesdays have two shifts, 8 to 9:30 AM and 11:30 AM to 1 PM."
-where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+skip = ["2026-12-29"]
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Tuesdays have two shifts, 8 to 9:30 AM and 11:30 AM to 1 PM. Enter through the turnstiles on Flushing Ave in front of Building 88, between Adelphi St and Clermont Ave."
+where = "Building 88, Brooklyn Navy Yard. Enter at the turnstiles on Flushing Ave between Adelphi St and Clermont Ave."
 neighborhood = "Brooklyn Navy Yard"
-lat = 40.698647
-lon = -73.975398
+lat = 40.697943
+lon = -73.972313
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 [[shift]]
 id = "chips-setup-wednesday"
@@ -354,14 +358,15 @@ filters = ["feed_people"]
 days = ["wed"]
 start = "08:30"
 end = "11:00"
-what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting."
-where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+skip = ["2026-12-30"]
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Enter through the turnstiles on Flushing Ave in front of Building 88, between Adelphi St and Clermont Ave."
+where = "Building 88, Brooklyn Navy Yard. Enter at the turnstiles on Flushing Ave between Adelphi St and Clermont Ave."
 neighborhood = "Brooklyn Navy Yard"
-lat = 40.698647
-lon = -73.975398
+lat = 40.697943
+lon = -73.972313
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 [[shift]]
 id = "chips-setup-friday"
@@ -371,14 +376,15 @@ filters = ["feed_people"]
 days = ["fri"]
 start = "08:00"
 end = "09:30"
-what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting."
-where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+skip = ["2026-12-25", "2027-01-01"]
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Enter through the turnstiles on Flushing Ave in front of Building 88, between Adelphi St and Clermont Ave."
+where = "Building 88, Brooklyn Navy Yard. Enter at the turnstiles on Flushing Ave between Adelphi St and Clermont Ave."
 neighborhood = "Brooklyn Navy Yard"
-lat = 40.698647
-lon = -73.975398
+lat = 40.697943
+lon = -73.972313
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 [[shift]]
 id = "chips-setup-saturday"
@@ -388,11 +394,12 @@ filters = ["feed_people"]
 days = ["sat"]
 start = "08:30"
 end = "11:30"
-what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting."
-where = "Building 88, Brooklyn Navy Yard, Brooklyn"
+skip = ["2026-12-26", "2027-01-02"]
+what_helps = "Help receive and pack pantry food at CHiPS's warehouse. Expect heavy lifting. Enter through the turnstiles on Flushing Ave in front of Building 88, between Adelphi St and Clermont Ave."
+where = "Building 88, Brooklyn Navy Yard. Enter at the turnstiles on Flushing Ave between Adelphi St and Clermont Ave."
 neighborhood = "Brooklyn Navy Yard"
-lat = 40.698647
-lon = -73.975398
+lat = 40.697943
+lon = -73.972313
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"

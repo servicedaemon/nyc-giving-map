@@ -5,8 +5,8 @@
 # lat/lon: from the place's own public record, noted with each entry.
 
 # CHiPS asked the map to share its pantry shifts, 2026-12-19 (the email and other pages are noted in standing.toml).
-# The email calls these stops bi-weekly with "dates on website": the dates and hours are chipsonline.org/pantry's,
-# where the hours are when each stop serves guests. The email gives no volunteer hours for them, so the card says so.
+# The email calls these stops bi-weekly with "dates on website": the dates are chipsonline.org/pantry's. The volunteer
+# hours are from CHiPS's reply of 2026-12-21: Kensington 10:30-12:45, PS 15 1:15-3:15, Atlantic Terminal 9:30-12:00.
 # Places: each address from chipsonline.org/pantry, geocoded with NYC GeoSearch.
 
 [[event]]
@@ -19,16 +19,16 @@ dates = ["2027-01-08", "2027-01-22", "2027-02-05", "2027-02-19", "2027-03-05", "
          "2027-04-16", "2027-04-30", "2027-05-14", "2027-05-28", "2027-06-11", "2027-06-25", "2027-07-09",
          "2027-07-23", "2027-08-06", "2027-08-20", "2027-09-03", "2027-09-17", "2027-10-01", "2027-10-15",
          "2027-10-29", "2027-11-05", "2027-11-19", "2027-12-03", "2027-12-17"]
-start = "11:00"
-end = "12:30"
+start = "10:30"
+end = "12:45"
 where = "Kensington Plaza, 118 Beverly Rd (Church Ave and E 2nd St), Brooklyn"
 neighborhood = "Kensington"
 lat = 40.642638
 lon = -73.978649
-what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. The hours shown are when it serves guests."
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop."
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 [[event]]
 id = "chips-ps-15"
@@ -40,16 +40,16 @@ dates = ["2027-01-15", "2027-01-29", "2027-02-12", "2027-02-26", "2027-03-12", "
          "2027-04-23", "2027-05-07", "2027-05-21", "2027-06-04", "2027-06-25", "2027-07-02", "2027-07-16",
          "2027-07-30", "2027-08-13", "2027-08-27", "2027-09-24", "2027-10-08", "2027-10-22", "2027-11-05",
          "2027-11-19", "2027-12-03", "2027-12-17"]
-start = "13:30"
-end = "15:00"
-where = "PS 15, 71 Sullivan St (Van Brunt and Richard Sts), Brooklyn. Enter on the Wolcott St side during construction."
+start = "13:15"
+end = "15:15"
+where = "PS 15, 71 Sullivan St (Van Brunt and Richard Sts), Brooklyn"
 neighborhood = "Red Hook"
 lat = 40.676944
 lon = -74.011958
-what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. The hours shown are when it serves guests."
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. Use the Wolcott St side during construction."
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 [[event]]
 id = "chips-atlantic-terminal-houses"
@@ -61,16 +61,16 @@ dates = ["2026-12-19", "2027-01-30", "2027-02-20", "2027-02-27", "2027-03-13", "
          "2027-04-24", "2027-05-08", "2027-05-22", "2027-06-05", "2027-06-26", "2027-07-17", "2027-07-31",
          "2027-08-14", "2027-08-28", "2027-09-11", "2027-09-25", "2027-10-09", "2027-10-23", "2027-11-06",
          "2027-11-20", "2027-12-04", "2027-12-18"]
-start = "10:00"
-end = "11:30"
+start = "09:30"
+end = "12:00"
 where = "Atlantic Terminal Houses, 487 Carlton Ave (Atlantic Ave and Fulton St), Brooklyn"
 neighborhood = "Fort Greene"
 lat = 40.682824
 lon = -73.970293
-what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop. The hours shown are when it serves guests."
+what_helps = "Check in guests and hand out pantry bags and fresh vegetables. Meet at the stop."
 who = "16 and up. Fill out CHiPS's volunteer application and join an online orientation first, or email volunteer@chipsonline.org."
 link = "https://www.chipsonline.org/volunteer"
-checked = "2026-12-19"
+checked = "2026-12-21"
 
 # The pantry page: "December 24 pantry moved to December 23". Hours as the HQ shift's in standing.toml. Its title and
 # place match that shift, so the map shows it as one more date on the HQ card, with that card's text.

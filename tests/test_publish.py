@@ -30,7 +30,7 @@ def test_each_failure_is_held_with_its_reason():
     assert verdict(ok="dead link").reason == "dead link"
     assert verdict(now=datetime(2026, 12, 9, 15, tzinfo=NY)).reason == "over"
     no_end = replace(RAW, end=None)
-    assert verdict(raw=no_end, decision=replace(DECISION, end=None), now=datetime(2026, 12, 9, 11, tzinfo=NY)).reason == "over"
+    assert verdict(raw=no_end, decision=replace(DECISION, end=None), now=datetime(2026, 12, 10, 0, 1, tzinfo=NY)).reason == "over"
     assert verdict(decision=replace(DECISION, evidence=Evidence("Bring coats", None, "332 Myrtle"))).reason == "unsupported date or place"
     assert verdict(decision=replace(DECISION, evidence=Evidence("Bring coats", "Dec 9", None))).reason == "unsupported date or place"
     assert verdict(decision=replace(DECISION, evidence=Evidence("Bring new or gently used coats", "Saturday at noon", "332 Myrtle"))).reason == "quote not in source"
@@ -45,6 +45,15 @@ def test_an_ongoing_drive_is_live():
 def test_midnight_with_no_end_lasts_the_day():
     raw = replace(RAW, start=datetime(2026, 12, 8, 0, 0, tzinfo=NY), end=None)
     assert verdict(raw=raw, decision=replace(DECISION, start=None, end=None)).live
+
+
+def test_a_start_time_with_no_end_lasts_its_day():
+    # A weekend event listed by its first morning only used to leave the map the minute it began.
+    raw = replace(RAW, end=None)  # starts Dec 9, 10 AM
+    decision = replace(DECISION, end=None)
+    for now in (datetime(2026, 12, 9, 11, tzinfo=NY), datetime(2026, 12, 9, 23, 59, tzinfo=NY)):
+        assert verdict(raw=raw, decision=decision, now=now).live
+    assert verdict(raw=raw, decision=decision, now=datetime(2026, 12, 10, 0, 1, tzinfo=NY)).reason == "over"
 
 
 def test_quotes_with_ellipses_are_checked_piece_by_piece():
